@@ -1,0 +1,39 @@
+# Nirva
+
+A free Android helper for older people in India. A small yellow dot floats over every app; tap it, say what you need in Hindi, Hinglish or English, and Nirva points at the right button and says each step aloud.
+
+| Folder | What it is |
+|---|---|
+| `android/` | The Kotlin app: the dot, voice, screen reading, the pink loop. See [android/README.md](android/README.md). |
+| `supabase/` | Backend: database migrations, the `help` function (speech to text, voice, next-step planner), auth settings. |
+| `server/` | Local tools only (dev server for prompt testing, voice samples). Never deployed. Keys live in `server/.env`, which is git-ignored. |
+| `design/`, `DESIGN.md` | The "Parchi" design system and screen designs. |
+| `PRD.md` | Product requirements. |
+
+## Environments
+
+| | Dev | Prod |
+|---|---|---|
+| Supabase project | `nirva-dev` (`tzgfbyopqggipovotdlg`, Mumbai) | `nirva-mumbai` (`kycufmbbkyhlluuxofkl`, Mumbai) |
+| Android build | `debug` | `release` |
+| Used by | the team, emulators, test phones | real users, through Google Play |
+
+## How changes ship
+
+1. Branch from `main`, open a pull request. **CI** builds the app, runs lint, and type-checks the function. The debug APK is attached to the run.
+2. Merge to `main`. **Deploy to dev** updates `nirva-dev`: database changes, then auth settings, then the `help` function.
+3. Test on a phone with the debug build.
+4. Release (coming once the Play Console account exists): tag `vX.Y.Z`; production gets database changes, then the function, then a signed app bundle uploaded to Play internal testing.
+
+Rules that keep old phones working (older users rarely update apps):
+- Migrations only add. To undo something, write a new migration.
+- The `help` function keeps old routes working; add new routes instead of changing old ones.
+
+## Secrets
+
+| Secret | Where it lives |
+|---|---|
+| Sarvam and AWS Bedrock keys | Supabase project secrets (each project), never in GitHub or the app |
+| Supabase access token, database passwords | GitHub repository secrets; local copies in `server/.env` |
+| Android upload key, Play service account | GitHub secrets (with the release workflow) and a password manager |
+| Supabase publishable keys | In `android/app/build.gradle.kts`; public by design, row-level security protects the data |
