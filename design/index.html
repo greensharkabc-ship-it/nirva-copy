@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirva app screens</title>
+<meta name="description" content="All Nirva app screens in the Parchi design system: setup, help over any app, settings and states.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31' fill='none' stroke='%23D1106F' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='51' r='15' fill='%231F1A17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wdth,wght@75..125,400..800&family=Anek+Bangla:wdth,wght@75..125,400..800&family=Anek+Tamil:wdth,wght@75..125,400..800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens (DESIGN.md) ===== */
+:root{
+  --parchi:#FFE680; --fold:#F2CC4A; --ink:#1F1A17; --pencil:#5C534C; --rani:#D1106F; --on-rani:#FFFCF5;
+  --paper:#FFFCF5; --bg:#F4F2ED; --rule:#E6E1D8; --text:#1F1A17; --muted:#5C534C;
+  --btn-bg:#1F1A17; --btn-fg:#FFE680; --btn2-bg:#FFFCF5; --btn2-fg:#1F1A17; --btn2-edge:#1F1A17;
+  --font:'Anek Latin','Anek Devanagari','Anek Bangla','Anek Tamil','Noto Sans',sans-serif;
+  --dev:'Anek Devanagari','Noto Sans',sans-serif;
+  --sys:'Noto Sans',sans-serif;
+  --shadow-chit:0 10px 24px rgba(31,26,23,.22),0 2px 4px rgba(31,26,23,.18);
+  --ease-in:cubic-bezier(0.16,1,0.3,1);
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1E1B17; --bg:#14120F; --rule:#3A342C; --text:#F4EEE2; --muted:#C9C0B2;
+  --btn-bg:#FFE680; --btn-fg:#1F1A17; --btn2-bg:#1E1B17; --btn2-fg:#F4EEE2; --btn2-edge:#F4EEE2;
+  --shadow-chit:0 10px 24px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4);}}
+:root[data-theme="dark"]{
+  --paper:#1E1B17; --bg:#14120F; --rule:#3A342C; --text:#F4EEE2; --muted:#C9C0B2;
+  --btn-bg:#FFE680; --btn-fg:#1F1A17; --btn2-bg:#1E1B17; --btn2-fg:#F4EEE2; --btn2-edge:#F4EEE2;
+  --shadow-chit:0 10px 24px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4);}
+
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-stretch:104%;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:8px;top:-60px;background:var(--btn-bg);color:var(--btn-fg);padding:12px 16px;border-radius:12px;font-weight:700;z-index:10}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--rani);outline-offset:3px}
+.wrap{max-width:1560px;margin:0 auto;padding:0 clamp(8px,3vw,40px)}
+
+/* ===== page chrome ===== */
+.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) 0 var(--s3)}
+.site .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-stretch:112%;font-size:28px;color:var(--text);text-decoration:none}
+.controls{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.ctl{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--muted)}
+.ctl .seg{margin:0}
+.ctl button{white-space:nowrap;font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:0 16px;border:0;background:var(--paper);color:var(--text);cursor:pointer}
+.ctl button[aria-pressed="true"]{background:var(--parchi);color:#1F1A17}
+h1{font-size:clamp(40px,5vw,56px);line-height:1.05;font-weight:800;font-stretch:112%;margin:var(--s5) 0 var(--s3);max-width:18ch;text-wrap:balance}
+.lead{font-size:20px;color:var(--muted);max-width:62ch;margin:0 0 var(--s2);text-wrap:pretty}
+.flow{padding:96px 0 var(--s5);border-top:1px solid var(--rule)}
+.flow:first-of-type{border-top:0}
+.flow h2{font-size:48px;line-height:1.1;font-weight:800;font-stretch:112%;margin:0 0 8px}
+.flow > p{margin:0 0 var(--s4);color:var(--muted);max-width:62ch;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,360px);gap:var(--s5) var(--s4);justify-content:start}
+figure.scr{margin:0}
+figure.scr figcaption{margin-top:16px;max-width:360px;font-size:16px;color:var(--muted);text-wrap:pretty}
+figure.scr figcaption b{display:block;color:var(--text);font-size:18px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s4)}
+.asset{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:var(--s4)}
+.asset h3{margin:var(--s3) 0 2px;font-size:20px}
+.asset p{margin:0;font-size:16px;color:var(--muted)}
+.asset a{color:var(--text);font-weight:600}
+.asset .show{min-height:120px;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+footer.site-foot{padding:var(--s5) 0 var(--s6);color:var(--muted);font-size:16px;border-top:1px solid var(--rule)}
+
+/* ===== phone ===== */
+.ph{--ts:1;position:relative;width:360px;height:780px;border-radius:44px;border:10px solid #16130F;background:var(--paper);overflow:hidden;box-shadow:0 24px 48px rgba(31,26,23,.16);color:var(--text)}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:600 13px var(--sys);color:var(--text)}
+.sb.host{background:#054640;color:#FFFCF5}
+.sb.sys{background:#F3F4F6;color:#111}
+.sc{position:absolute;top:28px;left:0;right:0;bottom:0}
+.pad{padding:var(--s3) var(--s3) 24px;display:flex;flex-direction:column;height:100%}
+.grow{flex:1}
+
+/* type roles, scaled by the in-app text size setting (--ts) */
+.t-display{font-size:calc(40px*var(--ts));font-weight:800;font-stretch:112%;line-height:1.1;margin:0}
+.t-instr{font-size:calc(28px*var(--ts));font-weight:700;font-stretch:108%;line-height:1.2;margin:0}
+.t-card{font-size:calc(24px*var(--ts));font-weight:700;font-stretch:108%;line-height:1.22;margin:0}
+.t-title{font-size:calc(22px*var(--ts));font-weight:700;line-height:1.3;margin:0}
+.t-body{font-size:calc(18px*var(--ts));font-weight:500;line-height:1.5;margin:0}
+.t-label{font-size:calc(16px*var(--ts));font-weight:600;line-height:1.35;margin:0;color:var(--muted)}
+.dev{font-family:var(--dev)}
+[data-pretext]{text-wrap:balance}
+[data-pretext].over{outline:2px dashed var(--rani);outline-offset:4px}
+[data-pretext].over::after{content:"Too long at this text size";display:block;margin-top:8px;font:700 13px var(--font);color:#FFFCF5;background:var(--rani);padding:2px 8px;border-radius:6px;width:max-content}
+
+/* progress */
+.steps{display:flex;gap:8px;margin-bottom:8px}
+.steps i{flex:1;height:8px;border-radius:4px;background:var(--rule)}
+.steps i.on{background:var(--text)}
+
+/* the parchi */
+.chit{position:relative;background:var(--parchi);color:#1F1A17;border:2px solid #1F1A17;border-radius:18px 4px 18px 18px;box-shadow:var(--shadow-chit);padding:var(--s3)}
+.chit::after{content:"";position:absolute;top:-2px;right:-2px;width:30px;height:30px;background:linear-gradient(225deg,transparent 0 50%,var(--fold) 50% 100%);border-left:2px solid #1F1A17;border-bottom:2px solid #1F1A17;border-bottom-left-radius:6px}
+.chit .t-label{color:#5C534C}
+.chit.sheet{position:absolute;left:10px;right:10px;bottom:10px;border-radius:22px 4px 22px 22px;padding:24px var(--s3) var(--s3)}
+.chit.top{position:absolute;left:10px;right:10px;top:10px}
+.chit .meta{display:flex;align-items:center;gap:8px;padding-right:24px;min-height:44px}
+.chit .meta .t-label{flex:1}
+.x{width:44px;height:44px;border-radius:12px;border:2px solid #1F1A17;background:#FFFCF5;display:grid;place-items:center;color:#1F1A17}
+.x svg{width:20px;height:20px}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border-radius:14px;font:inherit;font-weight:700;font-size:calc(20px*var(--ts));font-stretch:106%;line-height:1.2;padding:8px 16px;text-align:center;cursor:pointer;border:2.5px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg)}
+.btn.sec{min-height:56px;background:var(--btn2-bg);color:var(--btn2-fg);border-color:var(--btn2-edge)}
+.chit .btn,.on-chit{background:#1F1A17;color:#FFE680;border-color:#1F1A17}
+.chit .btn.sec{background:#FFFCF5;color:#1F1A17;border-color:#1F1A17}
+.btn.quiet{min-height:52px;background:transparent!important;border-color:transparent!important;color:inherit!important;text-decoration:underline;text-underline-offset:5px}
+.btn svg{width:24px;height:24px;flex:0 0 auto}
+.btn:active{transform:translateY(2px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.ctl button:hover{text-decoration:underline}
+.stack{display:grid;gap:12px}
+.stack.tight{gap:8px}
+
+/* pink loop */
+.loop{position:absolute;overflow:visible;pointer-events:none}
+/* loop colours live on the symbol; dash props are inherited into the <use> clone */
+.draw{stroke-dasharray:420;stroke-dashoffset:0}
+.motion-ready .draw{stroke-dashoffset:420;animation:draw .6s var(--ease-in) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tag{position:absolute;background:var(--rani);color:var(--on-rani);font-weight:700;font-size:calc(17px*var(--ts));padding:8px 12px;border-radius:12px;border:2px solid #1F1A17;white-space:nowrap}
+.tag::after{content:"";position:absolute;left:20px;bottom:-9px;width:14px;height:14px;background:var(--rani);border-right:2px solid #1F1A17;border-bottom:2px solid #1F1A17;transform:rotate(45deg)}
+.tag.up::after{bottom:auto;top:-9px;transform:rotate(225deg)}
+.tag.right::after{left:auto;right:-9px;bottom:auto;top:calc(50% - 7px);transform:rotate(-45deg)}
+
+/* floating dot */
+.fdot{width:64px;height:64px;border-radius:50%;background:var(--parchi);border:2.5px solid #1F1A17;display:grid;place-items:center;color:#1F1A17;box-shadow:0 0 0 3px #FFFCF5,0 8px 18px rgba(31,26,23,.35);flex:0 0 auto}
+.fdot svg{width:30px;height:30px}
+.fdot.sm{width:52px;height:52px}.fdot.sm svg{width:24px;height:24px}
+.motion-ready .breathe{animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.motion-ready .draw{animation:none;stroke-dashoffset:0}.motion-ready .breathe{animation:none}}
+
+/* rows, choices */
+.opt{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 12px;border:2px solid var(--rule);border-radius:14px;background:var(--paper)}
+.opt.on{background:var(--parchi);border-color:#1F1A17;color:#1F1A17}
+.opt.on .t-label{color:#5C534C}
+.radio{width:28px;height:28px;border-radius:50%;border:2.5px solid currentColor;flex:0 0 auto;display:grid;place-items:center}
+.opt.on .radio::after{content:"";width:14px;height:14px;border-radius:50%;background:#1F1A17}
+.opt .nm{flex:1;min-width:0}
+.listen{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid currentColor;font-weight:700;font-size:calc(16px*var(--ts));background:transparent;color:inherit}
+.listen svg{width:20px;height:20px}
+.perm{display:flex;gap:12px;padding:12px;border-radius:14px;border:2px solid var(--rule);align-items:flex-start}
+.perm.now{background:var(--parchi);border-color:#1F1A17;color:#1F1A17}
+.perm.now .t-label{color:#5C534C}
+.perm .ic{width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center}
+.perm .ic svg{width:28px;height:28px}
+.state{font-weight:700;font-size:calc(16px*var(--ts));margin-top:4px;display:flex;align-items:center;gap:8px}
+.state svg{width:18px;height:18px}
+.seg{display:flex;margin-top:12px;border:2px solid var(--text);border-radius:12px;overflow:hidden}
+.seg span{flex:1;min-height:52px;display:grid;place-items:center;font-weight:700;font-size:calc(18px*var(--ts));padding:0 8px;text-align:center}
+.seg span+span{border-left:2px solid var(--text)}
+.seg .on{background:var(--parchi);color:#1F1A17}
+.row{padding:16px var(--s3);border-bottom:1px solid var(--rule)}
+.row .lbl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.row .val{font-weight:700;color:var(--text);display:flex;align-items:center;gap:4px}
+.toggle{width:64px;height:38px;border-radius:19px;background:#1F1A17;position:relative;border:2px solid #1F1A17;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;background:var(--parchi)}
+.ibtn{width:52px;height:52px;border-radius:14px;border:2px solid var(--text);display:grid;place-items:center;background:transparent;color:var(--text);flex:0 0 auto}
+.ibtn svg{width:22px;height:22px}
+.hazard{position:absolute;left:10px;right:10px;bottom:10px;background:#1F1A17;color:#FFE680;border-radius:22px;padding:24px var(--s3) var(--s3);border:2px solid #1F1A17;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.hazard .t-body{color:#FFF3C2}
+.hazard .btn{background:#FFE680;color:#1F1A17;border-color:#FFE680}
+.ruko{display:flex;align-items:center;gap:8px;font-weight:800;font-size:calc(20px*var(--ts))}
+.ruko svg{width:28px;height:28px}
+.donemark{position:relative;width:76px;height:76px;flex:0 0 auto}
+.donemark svg{position:absolute}
+.quote{font-size:calc(22px*var(--ts));font-weight:700;line-height:1.25;margin:2px 0 0}
+
+/* compact layout at bigger text sizes: screens never need scrolling */
+.xl-only{display:none}
+body[data-ts="1.15"] .xl-hide,body[data-ts="1.3"] .xl-hide{display:none}
+body[data-ts="1.15"] .xl-only,body[data-ts="1.3"] .xl-only{display:flex}
+body[data-ts="1.3"] .opt .t-label{display:none}
+
+/* ===== host apps (context only, not Nirva) ===== */
+.h-head{height:58px;background:#075E54;color:#FFFCF5;display:flex;align-items:center;gap:12px;padding:0 12px;font-family:var(--sys)}
+.h-head b{font-size:17px;display:block;line-height:1.1}.h-head small{font-size:12px;opacity:.8}
+.ava{width:36px;height:36px;border-radius:50%;background:#cfd8dc;color:#37474f;display:grid;place-items:center;font:600 15px var(--sys)}
+.h-body{position:absolute;top:58px;bottom:62px;left:0;right:0;background:#ECE5DD;padding:12px 12px;font:14px/1.4 var(--sys);display:flex;flex-direction:column;justify-content:flex-end}
+.bub{max-width:78%;padding:8px 12px;border-radius:8px;margin-bottom:8px;background:#FFFCF5;color:#111;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bub.me{margin-left:auto;background:#DCF8C6}
+.bub small{display:block;text-align:right;font-size:11px;color:#3B4A54}
+.h-bar{position:absolute;left:0;right:0;bottom:0;height:62px;background:#F0F0F0;display:flex;align-items:center;gap:8px;padding:0 8px}
+.h-clip{width:44px;height:44px;border-radius:50%;background:#FFFCF5;display:grid;place-items:center;color:#54656F}
+.h-clip svg,.h-send svg{width:22px;height:22px}
+.h-input{flex:1;height:44px;border-radius:22px;background:#FFFCF5;color:#3B4A54;display:flex;align-items:center;padding:0 16px;font:15px var(--sys)}
+.h-send{width:44px;height:44px;border-radius:50%;background:#00695C;display:grid;place-items:center;color:#FFFCF5}
+.dim1 > :not(.chit):not(.tag):not(.loop):not(.hazard):not(.fdot){filter:brightness(.82) saturate(.85)}
+.dim2 > :not(.chit):not(.tag):not(.loop):not(.hazard):not(.fdot){filter:brightness(.66) saturate(.8)}
+.covered > *{visibility:hidden}
+.attach{position:absolute;left:8px;right:8px;bottom:70px;background:#FFFCF5;border-radius:16px;padding:16px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 0;font:13px var(--sys);color:#3b4a54;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.attach div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.attach i{width:52px;height:52px;border-radius:50%;background:#E9EDEF;display:grid;place-items:center;color:#3b4a54}
+.attach i svg{width:24px;height:24px}
+.sys-head{padding:16px 16px 8px;font:600 22px var(--sys);color:#111;background:#F3F4F6}
+.sys-sub{padding:12px 16px 4px;font:600 13px var(--sys);color:#0B3D91;background:#F3F4F6}
+.sys-row{display:flex;align-items:center;justify-content:space-between;padding:16px 16px;font:16px var(--sys);color:#111;background:#F3F4F6;border-bottom:1px solid #e3e5e8}
+.sys-row small{display:block;font-size:13px;color:#5f6368}
+.sys-tg{width:44px;height:24px;border-radius:12px;background:#bdc1c6;position:relative}
+.sys-tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#FFFCF5}
+.otp{padding:28px 20px;font-family:var(--sys);color:#111;background:#FFFCF5;height:100%}
+.otp .otp-h{font-size:22px;font-weight:600;margin:0 0 8px}.otp p{margin:0 0 20px;color:#5f6368;font-size:14px}
+.otp .boxes{display:flex;gap:8px}.otp .boxes span{flex:1;height:48px;border:1.5px solid #bdc1c6;border-radius:8px}
+.otp .go{margin-top:24px;height:48px;border-radius:8px;background:#E8EAED;display:grid;place-items:center;font-weight:600;color:#202124}
+
+@media (max-width:767px){h1{font-size:40px}.flow h2{font-size:34px}.grid{grid-template-columns:360px;justify-content:center}}
+@media (max-width:379px){.grid{grid-template-columns:1fr}.ph{zoom:.86}figure.scr figcaption{max-width:100%}.controls{gap:8px}}
+@media (min-width:768px) and (max-width:1023px){.grid{grid-template-columns:repeat(2,360px)}}
+@media (min-width:1440px){.grid{grid-template-columns:repeat(auto-fill,360px)}}
+</style>
+</head>
+<body>
+<!-- gstack-lint-disable section-gap: last gap is the page footer, not a section -->
+<!-- gstack-lint-disable control-height: DESIGN.md (user-approved) sets 56-64dp buttons for users 60+ with tremor and weak vision -->
+<!-- gstack-lint-disable screen-word-budget: review gallery of 17 phone screens with captions, not a persuade page -->
+<!-- gstack-lint-disable hero-balance: gallery page; the phones are the content, there is no hero visual -->
+<!-- gstack-lint-disable dead-band: gallery page; whitespace measured is the header area above the phone grid -->
+<!-- gstack-lint-disable thin-section: Settings and States sections hold 2 and 1 phone screens by design -->
+<!-- gstack-lint-disable absolute-surface-token: paper is #FFFCF5 per DESIGN.md, already tinted toward the warm anchor -->
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></g></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6.5M12 17v.2"/></g></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M9 12h6" stroke-linecap="round"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2.5" width="16" height="19" rx="3"/><circle cx="16.5" cy="12" r="2.5" fill="currentColor"/></g></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4" stroke-linecap="round"/><path d="M6 10h6v4H6z" fill="currentColor"/></g></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/><path d="M3 3l18 18"/></g></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></g></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></g></symbol>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" fill="none" stroke="#D1106F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="14" fill="#1F1A17"/></symbol>
+<symbol id="mark-mono" viewBox="0 0 100 100"><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="15" fill="currentColor"/></symbol>
+<symbol id="loop" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" stroke="#1F1A17" stroke-width="11"/><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" stroke="#FFFCF5" stroke-width="9.5"/><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" stroke="#D1106F" stroke-width="6"/></g></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="#main"><svg width="36" height="36" aria-hidden="true"><use href="#mark"/></svg>nirva</a>
+  <div class="controls">
+    <div class="ctl" role="group" aria-label="In-app text size">Text size
+      <div class="seg" style="border-color:var(--text)"><button type="button" data-ts="1" aria-pressed="true">Normal</button><button type="button" data-ts="1.15" aria-pressed="false" style="border-left:2px solid var(--text)">Bade</button><button type="button" data-ts="1.3" aria-pressed="false" style="border-left:2px solid var(--text)">Sabse bade</button></div>
+    </div>
+    <div class="ctl" role="group" aria-label="Page theme">Theme
+      <div class="seg" style="border-color:var(--text)"><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false" style="border-left:2px solid var(--text)">Dark</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<h1>Every Nirva screen, in the Parchi look</h1>
+<p class="lead">17 screens across setup, help over any app, settings and error states. Yellow notes are Nirva talking; the pink loop marks the button to press. Switch “Text size” to check the biggest setting: any instruction that grows past its space gets a pink “too long” flag. Click any instruction to edit the words and re-check the fit.</p>
+<p class="lead" style="font-size:16px">Rules: DESIGN.md. Product: PRD.md. Host apps (chat, phone settings, OTP page) are grey context only, not part of Nirva.</p>
+
+<!-- ================= SETUP ================= -->
+<section class="flow" aria-labelledby="f-setup">
+<h2 id="f-setup">Setup</h2>
+<p>Six screens, one decision each. A family member can do this with the parent, or the parent alone.</p>
+<div class="grid">
+
+<figure class="scr" id="s01">
+<div class="ph" role="img" aria-label="Screen 1, Welcome">
+  <div class="sb"><span>9:41</span><span>4G 82%</span></div>
+  <div class="sc"><div class="pad">
+    <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-stretch:112%;font-size:28px"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>nirva</div>
+    <div class="chit" style="margin-top:56px;padding:24px 16px;transform:rotate(-1.5deg)">
+      <p class="t-display dev">नमस्ते</p>
+      <p class="t-title dev" style="margin-top:8px" contenteditable="true" data-pretext data-max-lines="3">फ़ोन में कहीं अटक जाएँ, तो डॉट दबाइए और बोलिए।</p>
+      <p class="t-body" style="color:#5C534C;margin-top:8px">Phone mein atak gaye? Dot dabaiye aur boliye.</p>
+    </div>
+    <button class="btn sec" type="button" style="margin-top:16px;width:auto;align-self:flex-start"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Sunaiye</button>
+    <div class="grow"></div>
+    <button class="btn" type="button"><span class="dev">शुरू करें</span>&nbsp;/ Start</button>
+    <p class="t-label" style="text-align:center;margin-top:12px">Free hai. Koi paisa nahi lagega.</p>
+  </div></div>
+</div>
+<figcaption><b>01 · Welcome</b>Hindi first, Hinglish under it. “Sunaiye” reads the note aloud.</figcaption>
+</figure>
+
+<figure class="scr" id="s02">
+<div class="ph" role="img" aria-label="Screen 2, Language choice">
+  <div class="sb"><span>9:41</span><span>4G 82%</span></div>
+  <div class="sc"><div class="pad">
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="t-label">Step 1 / 3</p>
+    <p class="t-instr dev" style="margin-top:12px" contenteditable="true" data-pretext data-max-lines="2">किस भाषा में बात करें?</p>
+    <p class="t-body" style="color:var(--muted)">Nirva kis bhasha mein bole?</p>
+    <div class="stack tight" style="margin-top:16px">
+      <div class="opt"><span class="radio"></span><div class="nm"><p class="t-title dev">हिंदी</p><p class="t-label dev">पूरी बात हिंदी में</p></div><button class="listen" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Suniye</button></div>
+      <div class="opt on"><span class="radio"></span><div class="nm"><p class="t-title">Hinglish</p><p class="t-label">Hindi aur English mila kar</p></div><button class="listen" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Suniye</button></div>
+      <div class="opt"><span class="radio"></span><div class="nm"><p class="t-title">English</p><p class="t-label">Simple, easy words</p></div><button class="listen" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Listen</button></div>
+      <div class="opt xl-hide"><span class="radio"></span><div class="nm"><p class="t-title dev">मराठी</p><p class="t-label">Marathi</p></div><button class="listen" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Aika</button></div>
+      <div class="opt xl-hide"><span class="radio"></span><div class="nm"><p class="t-title" style="font-family:'Anek Bangla'">বাংলা</p><p class="t-label">Bangla</p></div><button class="listen" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Shunun</button></div>
+      <button class="btn sec xl-only" type="button">Aur bhashayein dekhein</button>
+    </div>
+    <div class="grow"></div>
+    <button class="btn" type="button">Aage badhein</button>
+  </div></div>
+</div>
+<figcaption><b>02 · Language</b>Each language is written in its own script and can be heard before choosing. The regional list is an example until the 2-3 languages are picked.</figcaption>
+</figure>
+
+<figure class="scr" id="s03">
+<div class="ph" role="img" aria-label="Screen 3, Permissions one at a time">
+  <div class="sb"><span>9:41</span><span>4G 82%</span></div>
+  <div class="sc"><div class="pad">
+    <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+    <p class="t-label">Step 2 / 3</p>
+    <p class="t-instr" style="margin-top:12px" contenteditable="true" data-pretext data-max-lines="2">Madad ke liye 3 ijazat chahiye</p>
+    <p class="t-label xl-only" style="margin-top:4px">1 ho gayi. Ab doosri:</p>
+    <div class="stack tight" style="margin-top:16px">
+      <div class="perm xl-hide"><div class="ic"><svg aria-hidden="true"><use href="#i-mic"/></svg></div><div><p class="t-title">Aawaz sunna</p><p class="t-label">Taaki aapki baat sun sakein.</p><p class="state"><svg aria-hidden="true"><use href="#i-check"/></svg>Ho gaya</p></div></div>
+      <div class="perm now"><div class="ic"><svg aria-hidden="true"><use href="#i-eye"/></svg></div><div><p class="t-title">Screen dekhna</p><p class="t-label">Taaki sahi button dikha sakein.</p><p class="state">Ab yeh ijazat dijiye</p></div></div>
+      <div class="perm xl-hide"><div class="ic" style="color:var(--muted)"><svg aria-hidden="true"><use href="#i-dot"/></svg></div><div><p class="t-title" style="color:var(--muted)">Dot ko screen par rakhna</p><p class="t-label">Taaki dot har app ke upar dikhe.</p><p class="state" style="color:var(--muted)">Iske baad</p></div></div>
+    </div>
+    <p class="t-label" style="display:flex;gap:8px;margin-top:16px"><svg width="22" height="22" style="flex:0 0 auto" aria-hidden="true"><use href="#i-lock"/></svg>Screen sirf dot dabane par dekhi jaati hai. Paise, OTP, password kabhi nahi.</p>
+    <div class="grow"></div>
+    <button class="btn" type="button">Ijazat dein</button>
+  </div></div>
+</div>
+<figcaption><b>03 · Permissions</b>One at a time, done ones ticked, the current one on yellow paper. Privacy promise in plain words.</figcaption>
+</figure>
+
+<figure class="scr" id="s04">
+<div class="ph" role="img" aria-label="Screen 4, Nirva guiding inside phone settings">
+  <div class="sb sys"><span>9:42</span><span>4G 82%</span></div>
+  <div class="sc dim1" style="background:#F3F4F6">
+    <div style="height:300px"></div>
+    <div aria-hidden="true" class="sys-head">Accessibility</div>
+    <div aria-hidden="true" class="sys-sub">Downloaded apps</div>
+    <div aria-hidden="true" class="sys-row"><div>Nirva<small>Off</small></div><span class="sys-tg" id="tg04"></span></div>
+    <div aria-hidden="true" class="sys-row"><div>Select to Speak<small>Off</small></div><span class="sys-tg"></span></div>
+    <div aria-hidden="true" class="sys-sub">Screen readers</div>
+    <div aria-hidden="true" class="sys-row"><div>TalkBack<small>Off</small></div><span class="sys-tg"></span></div>
+    
+    <div class="chit top">
+      <div class="meta"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg><p class="t-label">Phone settings, step 2 / 3</p></div>
+      <p class="t-card" style="margin:8px 0 16px" contenteditable="true" data-pretext data-max-lines="4">“Nirva” ke saamne wala chhota button dabaiye.</p>
+      <div class="stack tight"><button class="btn sec" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Dobara sunaiye</button><button class="btn quiet" type="button">Nirva par wapas jaayein</button></div>
+    </div>
+    <div class="tag right" style="right:84px;top:404px">Yahan dabaiye</div>
+    <svg class="loop draw" viewBox="0 0 100 100" style="right:2px;top:384px;width:76px;height:76px" aria-hidden="true"><use href="#loop"/></svg>
+  </div>
+</div>
+<figcaption><b>04 · Inside phone settings</b>Android's own settings page is the hardest part of setup. Nirva follows the user there and circles the exact switch.</figcaption>
+</figure>
+
+<figure class="scr" id="s05">
+<div class="ph" role="img" aria-label="Screen 5, Battery and autostart help">
+  <div class="sb"><span>9:43</span><span>4G 81%</span></div>
+  <div class="sc"><div class="pad">
+    <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+    <p class="t-label">Step 2 / 3</p>
+    <p class="t-instr" style="margin-top:12px" contenteditable="true" data-pretext data-max-lines="2">Ek aakhri zaroori kaam</p>
+    <div class="chit" style="margin-top:16px">
+      <div style="display:flex;gap:12px;align-items:center"><svg width="32" height="32" aria-hidden="true"><use href="#i-battery"/></svg><p class="t-title">Aapka phone: Redmi</p></div>
+      <p class="t-body" style="margin-top:8px" contenteditable="true" data-pretext data-max-lines="5">Kuch phone battery bachane ke liye Nirva ko band kar dete hain. Do button dabane se dot hamesha rahega.</p>
+      <ol class="t-body" style="margin:12px 0 0;padding-left:24px;font-weight:700"><li>Autostart: ON</li><li>Battery saver: “No restrictions”</li></ol>
+    </div>
+    <div class="grow"></div>
+    <div class="stack tight"><button class="btn" type="button">Settings kholein</button><button class="btn quiet" type="button">Baad mein karunga</button></div>
+  </div></div>
+</div>
+<figcaption><b>05 · Keep Nirva on</b>Detects the phone maker and walks through its own battery pages, so the dot does not vanish after a day.</figcaption>
+</figure>
+
+<figure class="scr" id="s06">
+<div class="ph" role="img" aria-label="Screen 6, Nirva is ready, practice">
+  <div class="sb"><span>9:45</span><span>4G 81%</span></div>
+  <div class="sc"><div class="pad">
+    <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <p class="t-label">Step 3 / 3</p>
+    <p class="t-display" style="margin-top:12px">Nirva taiyaar hai</p>
+    <div class="chit" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <div class="fdot" aria-hidden="true"><svg><use href="#i-mic"/></svg></div>
+      <p class="t-body" style="font-weight:600;flex:1 1 200px" contenteditable="true" data-pretext data-max-lines="4">Yeh peela dot hamesha kinare rahega. Atak jaayein toh dabaiye.</p>
+    </div>
+    <p class="t-label" style="margin-top:20px">Aise poochh sakte hain</p>
+    <div class="t-title" style="margin-top:8px;display:grid;gap:8px">
+      <p style="margin:0">“Photo kaise bhejun?”</p>
+      <p style="margin:0">“Video call mein camera chalu karo”</p>
+    </div>
+    <div class="grow"></div>
+    <button class="btn" type="button">Abhi try karein</button>
+  </div></div>
+</div>
+<figcaption><b>06 · Ready</b>Shows the real dot, not a drawing of it. “Abhi try karein” starts a safe practice task.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ================= HELP LOOP ================= -->
+<section class="flow" aria-labelledby="f-help">
+<h2 id="f-help">Help over any app</h2>
+<p>These appear on top of WhatsApp, YouTube or Facebook. The host app stays visible underneath, dimmed, so the user never feels lost.</p>
+<div class="grid">
+
+<figure class="scr" id="s07">
+<div class="ph" role="img" aria-label="Screen 7, Floating dot over a chat app with first-use hint">
+  <div class="sb host"><span>10:02</span><span>4G 80%</span></div>
+  <div class="sc">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div><div class="bub me">Haan beta, bhejta hoon<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    <div class="chit" style="position:absolute;right:92px;top:300px;width:220px;padding:16px 16px">
+      <p class="t-title" contenteditable="true" data-pretext data-max-lines="3">Madad chahiye? Dot dabaiye.</p>
+    </div>
+    <div class="fdot" style="position:absolute;right:12px;top:312px" aria-hidden="true"><svg><use href="#i-mic"/></svg></div>
+  </div>
+</div>
+<figcaption><b>07 · The dot</b>Sits on the screen edge over every app. The hint note shows for the first 3 days only.</figcaption>
+</figure>
+
+<figure class="scr" id="s08">
+<div class="ph" role="img" aria-label="Screen 8, Listening">
+  <div class="sb host"><span>10:02</span><span>4G 80%</span></div>
+  <div class="sc dim2">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div><div class="bub me">Haan beta, bhejta hoon<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    
+    <div class="chit sheet">
+      <p class="t-instr" contenteditable="true" data-pretext data-max-lines="2">Boliye, hum sun rahe hain</p>
+      <div style="display:flex;align-items:center;gap:16px;margin:16px 0">
+        <div class="fdot breathe" style="box-shadow:none" aria-hidden="true"><svg><use href="#i-mic"/></svg></div>
+        <p class="t-label" style="font-weight:600">Aaram se boliye.<br>Hum ruke hue hain.</p>
+      </div>
+      <p class="t-label">Aapne kaha</p>
+      <p class="quote">“Mujhe Ravi ko photo bhejni hai”</p>
+      <div class="stack" style="margin-top:16px"><button class="btn" type="button">Bas, bol diya</button><button class="btn sec" type="button">Band karein</button></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>08 · Listening</b>Words appear as they are heard. Stops by itself after a pause, or on “Bas, bol diya”.</figcaption>
+</figure>
+
+<figure class="scr" id="s09">
+<div class="ph" role="img" aria-label="Screen 9, Not understood">
+  <div class="sb host"><span>10:02</span><span>4G 80%</span></div>
+  <div class="sc dim2">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    
+    <div class="chit sheet">
+      <p class="t-card" contenteditable="true" data-pretext data-max-lines="3">Koi baat nahi. Kya aap yeh poochh rahe the?</p>
+      <p class="t-label" style="margin-top:8px">Aapne kaha: “woh… photo wala…”</p>
+      <div class="stack tight" style="margin-top:16px">
+        <button class="btn sec" type="button">Ravi ko photo bhejna</button>
+        <button class="btn sec" type="button">Photo dhoondhna</button>
+        <button class="btn sec" type="button">Profile photo badalna</button>
+        <button class="btn quiet" type="button"><svg aria-hidden="true"><use href="#i-mic"/></svg>Dobara boliye</button>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption><b>09 · Not understood</b>Never an error message. Three best guesses from what was heard and what is on screen.</figcaption>
+</figure>
+
+<figure class="scr" id="s10">
+<div class="ph" role="img" aria-label="Screen 10, Guide step with the pink loop on the attach button">
+  <div class="sb host"><span>10:03</span><span>4G 80%</span></div>
+  <div class="sc dim1">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div><div class="bub me">Haan beta, bhejta hoon<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    
+    <div class="chit top">
+      <div class="meta"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg><p class="t-label">Step 1 / 3</p><span class="x" role="button" aria-label="Band karein"><svg aria-hidden="true"><use href="#i-close"/></svg></span></div>
+      <p class="t-card" style="margin:8px 0 16px" contenteditable="true" data-pretext data-max-lines="4">Neeche baayein taraf, gol clip wala button dabaiye.</p>
+      <div class="stack tight"><button class="btn sec" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Dobara sunaiye</button><button class="btn quiet" type="button">Aap hi kar dijiye</button></div>
+    </div>
+    <div class="tag" style="left:12px;bottom:96px">Yahan dabaiye</div>
+    <svg class="loop draw" viewBox="0 0 100 100" style="left:-1px;bottom:-1px;width:64px;height:64px" aria-hidden="true"><use href="#loop"/></svg>
+  </div>
+</div>
+<figcaption><b>10 · Show me</b>The note docks away from the target. The loop draws once in 0.6s, then holds still. Wrong tap? Nirva gently says so and keeps the loop.</figcaption>
+</figure>
+
+<figure class="scr" id="s11">
+<div class="ph" role="img" aria-label="Screen 11, Do it for me consent">
+  <div class="sb host"><span>10:03</span><span>4G 80%</span></div>
+  <div class="sc dim2">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div><div class="bub me">Haan beta, bhejta hoon<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    
+    <div class="chit sheet">
+      <p class="t-instr" contenteditable="true" data-pretext data-max-lines="3">Kya Nirva yeh kaam kar de?</p>
+      <p class="t-title" style="margin-top:12px">Ravi ko photo bhejna</p>
+      <ul class="t-body" style="margin:8px 0 0;padding-left:24px"><li>Button Nirva dabayega</li><li>Photo aap khud chunenge</li><li>Bhejne se pehle poochhega</li></ul>
+      <div class="stack" style="margin-top:16px"><button class="btn" type="button">Haan, kar dijiye</button><button class="btn sec" type="button">Nahin, khud karunga</button></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>11 · Do it for me?</b>Three plain promises before any tap: what Nirva presses, what you choose, and that it asks before sending.</figcaption>
+</figure>
+
+<figure class="scr" id="s12">
+<div class="ph" role="img" aria-label="Screen 12, Nirva doing the steps with a stop button">
+  <div class="sb host"><span>10:03</span><span>4G 80%</span></div>
+  <div class="sc">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    <div aria-hidden="true" class="attach">
+      <div><i><svg aria-hidden="true"><use href="#i-doc"/></svg></i>Document</div>
+      <div><i><svg aria-hidden="true"><use href="#i-cam"/></svg></i>Camera</div>
+      <div><i><svg aria-hidden="true"><use href="#i-img"/></svg></i>Gallery</div>
+      <div><i><svg aria-hidden="true"><use href="#i-head"/></svg></i>Audio</div>
+      <div><i><svg aria-hidden="true"><use href="#i-pin"/></svg></i>Location</div>
+      <div><i><svg aria-hidden="true"><use href="#i-user"/></svg></i>Contact</div>
+    </div>
+    <svg class="loop draw" viewBox="0 0 100 100" style="right:8px;bottom:152px;width:118px;height:118px" aria-hidden="true"><use href="#loop"/></svg>
+    <div class="chit top">
+      <div class="meta"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg><p class="t-label">Nirva kar raha hai, 2 / 3</p></div>
+      <p class="t-card" style="margin:8px 0 16px" contenteditable="true" data-pretext data-max-lines="3">Gallery khol rahe hain…</p>
+      <button class="btn" type="button"><svg aria-hidden="true"><use href="#i-stop"/></svg>Ruko</button>
+      <p class="t-label" style="margin-top:8px">Ruko dabate hi Nirva turant ruk jayega.</p>
+    </div>
+  </div>
+</div>
+<figcaption><b>12 · Doing it</b>Every tap Nirva makes is shown with the same loop, slowly. A big “Ruko” stops it at any moment.</figcaption>
+</figure>
+
+<figure class="scr" id="s13">
+<div class="ph" role="img" aria-label="Screen 13, Done">
+  <div class="sb host"><span>10:04</span><span>4G 80%</span></div>
+  <div class="sc dim1">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>online</small></div></div>
+    <div aria-hidden="true" class="h-body" style="justify-content:flex-start"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div><div class="bub me">Haan beta, bhejta hoon<small>10:01</small></div><div class="bub me" style="display:flex;align-items:center;gap:8px"><svg width="20" height="20" aria-hidden="true"><use href="#i-img"/></svg>Photo<small style="margin-left:auto">10:04</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    
+    <div class="chit sheet">
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="donemark" aria-hidden="true"><svg viewBox="0 0 100 100" class="loop draw" style="inset:0;width:76px;height:76px;position:absolute"><use href="#loop"/></svg><svg viewBox="0 0 24 24" style="left:20px;top:20px;width:36px;height:36px;color:#1F1A17"><use href="#i-check"/></svg></div>
+        <div><p class="t-display" style="font-size:calc(34px*var(--ts))">Ho gaya</p><p class="t-body" contenteditable="true" data-pretext data-max-lines="3">Photo Ravi ko chali gayi.</p></div>
+      </div>
+      <div class="stack" style="margin-top:16px"><button class="btn" type="button">Kuch aur poochhna hai</button><button class="btn sec" type="button">Bas, band karein</button></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>13 · Done</b>The loop circles a tick. No green: the words “Ho gaya” carry the meaning.</figcaption>
+</figure>
+
+<figure class="scr" id="s14">
+<div class="ph" role="img" aria-label="Screen 14, Stop: OTP requested">
+  <div class="sb sys"><span>10:10</span><span>4G 79%</span></div>
+  <div class="sc dim2">
+    <div aria-hidden="true" class="otp"><p class="otp-h">OTP daaliye</p><p>SMS se aaya 6 ank ka code</p><div class="boxes"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="go">Verify</div></div>
+    
+    <div class="hazard" role="alert">
+      <p class="ruko"><svg aria-hidden="true"><use href="#i-hand"/></svg>Ruko</p>
+      <p class="t-instr" style="margin:12px 0 8px" contenteditable="true" data-pretext data-max-lines="3">Yahan OTP maanga ja raha hai.</p>
+      <p class="t-body">OTP kisi ko mat batayiye, Nirva ko bhi nahi. Paise ke kaam Nirva nahi karta.</p>
+      <p class="t-body" style="margin-top:8px">Kisi ne phone par OTP maanga ho, toh call kaat dijiye.</p>
+      <div class="stack tight" style="margin-top:16px"><button class="btn" type="button">Samajh gaya</button><button class="btn quiet" type="button" style="color:#FFE680!important">Yeh page band karna hai</button></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>14 · Stop sign</b>On OTP, PIN, password or payment screens the note turns black with yellow words. Nirva guides nothing and taps nothing here.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="flow" aria-labelledby="f-settings">
+<h2 id="f-settings">Settings</h2>
+<p>Plain white paper: this is the user's space, not Nirva talking. Selected choices turn yellow.</p>
+<div class="grid">
+
+<figure class="scr" id="s15">
+<div class="ph" role="img" aria-label="Screen 15, Settings">
+  <div class="sb"><span>11:20</span><span>4G 77%</span></div>
+  <div class="sc" style="overflow:hidden">
+    <div style="display:flex;align-items:center;gap:12px;padding:12px var(--s3) 8px"><span class="ibtn"><svg aria-hidden="true"><use href="#i-back"/></svg></span><p class="t-instr">Settings</p></div>
+    <div class="row"><div class="lbl"><p class="t-title">Bhasha</p><span class="val t-body">Hinglish<svg width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg></span></div></div>
+    <div class="row"><p class="t-title">Bolne ki raftaar</p><div class="seg"><span class="on">Dheere</span><span>Normal</span></div></div>
+    <div class="row"><p class="t-title">Akshar ka size</p><div class="seg"><span style="font-size:calc(18px*var(--ts))">Aa</span><span class="on" style="font-size:calc(22px*var(--ts))">Aa</span><span style="font-size:calc(28px*var(--ts))">Aa</span></div></div>
+    <div class="row"><p class="t-title">Dot ka size</p><div class="seg"><span>Chhota</span><span class="on">Bada</span></div></div>
+    <div class="row"><div class="lbl"><p class="t-title">Kuch karne se pehle poochhe</p><span style="display:flex;align-items:center;gap:8px"><span class="t-label" style="color:var(--text);font-weight:700">Haan</span><span class="toggle"></span></span></div></div>
+    <div style="padding:16px var(--s3)"><button class="btn sec" type="button">Dot band karein</button></div>
+  </div>
+</div>
+<figcaption><b>15 · Settings</b>Language, speech speed, text size, dot size, ask-before-acting, and turning the dot off. Every switch says “Haan” or “Nahin” in words.</figcaption>
+</figure>
+
+<figure class="scr" id="s16">
+<div class="ph" role="img" aria-label="Screen 16, Confirm turning the dot off">
+  <div class="sb"><span>11:21</span><span>4G 77%</span></div>
+  <div class="sc dim2" style="overflow:hidden">
+    <div style="display:flex;align-items:center;gap:12px;padding:12px var(--s3) 8px"><span class="ibtn"><svg aria-hidden="true"><use href="#i-back"/></svg></span><p class="t-instr">Settings</p></div>
+    <div class="row"><div class="lbl"><p class="t-title">Bhasha</p><span class="val t-body">Hinglish</span></div></div>
+    <div class="row"><p class="t-title">Bolne ki raftaar</p><div class="seg"><span class="on">Dheere</span><span>Normal</span></div></div>
+    
+    <div class="chit sheet">
+      <p class="t-instr" contenteditable="true" data-pretext data-max-lines="2">Dot band karein?</p>
+      <p class="t-body" style="margin-top:12px" contenteditable="true" data-pretext data-max-lines="4">Dot screen se chala jayega. Wapas laane ke liye Nirva app kholiye aur “Dot chalu karein” dabaiye.</p>
+      <div class="stack" style="margin-top:16px"><button class="btn" type="button">Haan, band karein</button><button class="btn sec" type="button">Nahin, rehne dein</button></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>16 · Turn the dot off</b>Says how to bring it back before it goes, so nobody is stranded.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ================= STATES ================= -->
+<section class="flow" aria-labelledby="f-states">
+<h2 id="f-states">States</h2>
+<p>What happens when things go wrong. No blame, always a next step.</p>
+<div class="grid">
+
+<figure class="scr" id="s17">
+<div class="ph" role="img" aria-label="Screen 17, No internet">
+  <div class="sb host"><span>10:20</span><span>No signal 76%</span></div>
+  <div class="sc dim2">
+    <div aria-hidden="true" class="h-head"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg><div class="ava">R</div><div><b>Ravi</b><small>last seen today</small></div></div>
+    <div aria-hidden="true" class="h-body"><div class="bub">Papa, kal ki photo bhej dijiye<small>10:01</small></div></div>
+    <div aria-hidden="true" class="h-bar"><div class="h-clip"><svg aria-hidden="true"><use href="#i-clip"/></svg></div><div class="h-input">Message</div><div class="h-send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+    
+    <div class="chit sheet">
+      <div style="display:flex;gap:12px;align-items:center"><svg width="32" height="32" aria-hidden="true"><use href="#i-wifi-off"/></svg><p class="t-label">Abhi madad nahi ho paayegi</p></div>
+      <p class="t-instr" style="margin-top:12px" contenteditable="true" data-pretext data-max-lines="3">Internet nahi mil raha</p>
+      <p class="t-body" style="margin-top:8px" contenteditable="true" data-pretext data-max-lines="4">Wi-Fi ya mobile data band ho sakta hai. Internet aate hi hum dobara koshish karenge.</p>
+      <div class="stack" style="margin-top:16px"><button class="btn" type="button">Data chalu karna sikhaiye</button><button class="btn sec" type="button">Dobara koshish karein</button></div>
+    </div>
+  </div>
+</div>
+<figcaption><b>17 · No internet</b>The fix is offered as a guided task, using the phone's own internet panel.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ================= ASSETS ================= -->
+<section class="flow" aria-labelledby="f-assets">
+<h2 id="f-assets">Logo and app assets</h2>
+<p>Files live in <code>design/assets/</code>. SVGs are the source; PNGs are rendered from them.</p>
+<div class="assets">
+  <div class="asset"><div class="show"><svg width="96" height="96" aria-hidden="true"><use href="#mark"/></svg></div><h3>Mark</h3><p>Pink loop around an ink dot. <a href="assets/logo/nirva-mark.svg">nirva-mark.svg</a></p></div>
+  <div class="asset"><div class="show"><img src="assets/logo/nirva-lockup-ink.svg" alt="nirva निर्वा wordmark" width="235" height="64" style="background:#FFFCF5;border-radius:8px"></div><h3>Wordmark</h3><p>English and Hindi hang from one line. <a href="assets/logo/nirva-lockup-ink.svg">ink</a>, <a href="assets/logo/nirva-lockup-paper.svg">white</a></p></div>
+  <div class="asset"><div class="show"><img src="assets/app-icon/png/ic_launcher_192.png" alt="Nirva app icon, rounded square" width="96" height="96" style="border-radius:22px"><img src="assets/app-icon/png/ic_launcher_192.png" alt="Nirva app icon, circle" width="96" height="96" style="border-radius:50%"></div><h3>App icon</h3><p>Adaptive layers (import into Android Studio Image Asset) + <a href="assets/app-icon/png/ic_launcher_192.png">192px PNG</a>. layers: <a href="assets/app-icon/ic_launcher_foreground.svg">foreground</a>, <a href="assets/app-icon/ic_launcher_background.svg">background</a>, <a href="assets/app-icon/ic_launcher_monochrome.svg">monochrome</a></p></div>
+  <div class="asset"><div class="show"><span style="background:#3C3C3C;border-radius:12px;padding:12px;color:#FFFCF5;display:grid"><svg width="32" height="32" aria-hidden="true"><use href="#mark-mono"/></svg></span></div><h3>Notification icon</h3><p>White on transparent, 24dp. <a href="assets/notification/ic_stat_nirva.svg">ic_stat_nirva.svg</a></p></div>
+  <div class="asset"><div class="show"><img src="assets/floating-dot/floating-dot-64.svg" alt="Floating dot" width="72" height="72"><img src="assets/floating-dot/floating-dot-52.svg" alt="Floating dot, small" width="60" height="60"></div><h3>Floating dot</h3><p>Large 64dp, small 52dp. <a href="assets/floating-dot/floating-dot-64.svg">64</a>, <a href="assets/floating-dot/floating-dot-52.svg">52</a></p></div>
+  <div class="asset"><div class="show"><img src="assets/play-store/feature-graphic-1024x500.png" alt="Play Store feature graphic" width="240" height="117" style="border-radius:8px"></div><h3>Play Store</h3><p><a href="assets/play-store/feature-graphic-1024x500.png">Feature graphic 1024×500</a>, <a href="assets/play-store/icon-512.png">icon 512</a></p></div>
+</div>
+</section>
+</main>
+
+<footer class="site-foot"><p style="margin:0">Nirva, Parchi design system, 22 Nov 2026.</p><p style="margin:4px 0 0">Fonts: Anek by Ek Type (Google Fonts, OFL).</p></footer>
+</div>
+
+<script type="module">
+var x0=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","B","B","B","S","WS","ON","ON","ET","ET","ET","ON","ON","ON","ON","ON","ON","CS","ON","CS","ON","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","ON","ON","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","ON","ON","ON","BN","BN","BN","BN","BN","BN","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","CS","ON","ET","ET","ET","ET","ON","ON","ON","ON","L","ON","ON","ON","ON","ON","ET","ET","EN","EN","ON","L","ON","ON","ON","EN","L","ON","ON","ON","ON","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","ON","L","L","L","L","L","L","L","L"],g0=["AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","CS","AL","ON","ON","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AN","AN","AN","AN","AN","AN","AN","AN","AN","AN","ET","AN","AN","AL","AL","AL","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","ON","NSM","NSM","NSM","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL"];function m0(O){if(O<=255)return x0[O];if(1424<=O&&O<=1524)return"R";if(1536<=O&&O<=1791)return g0[O&255];if(1792<=O&&O<=2220)return"AL";return"L"}function r0(O){let _=O.length;if(_===0)return null;let J=Array(_),Y=0;for(let V=0;V<_;V++){let $=m0(O.charCodeAt(V));if($==="R"||$==="AL"||$==="AN")Y++;J[V]=$}if(Y===0)return null;let X=_/Y<0.3?0:1,R=new Int8Array(_);for(let V=0;V<_;V++)R[V]=X;let Z=X&1?"R":"L",Q=Z,f=Q;for(let V=0;V<_;V++)if(J[V]==="NSM")J[V]=f;else f=J[V];f=Q;for(let V=0;V<_;V++){let $=J[V];if($==="EN")J[V]=f==="AL"?"AN":"EN";else if($==="R"||$==="L"||$==="AL")f=$}for(let V=0;V<_;V++)if(J[V]==="AL")J[V]="R";for(let V=1;V<_-1;V++){if(J[V]==="ES"&&J[V-1]==="EN"&&J[V+1]==="EN")J[V]="EN";if(J[V]==="CS"&&(J[V-1]==="EN"||J[V-1]==="AN")&&J[V+1]===J[V-1])J[V]=J[V-1]}for(let V=0;V<_;V++){if(J[V]!=="EN")continue;let $;for($=V-1;$>=0&&J[$]==="ET";$--)J[$]="EN";for($=V+1;$<_&&J[$]==="ET";$++)J[$]="EN"}for(let V=0;V<_;V++){let $=J[V];if($==="WS"||$==="ES"||$==="ET"||$==="CS")J[V]="ON"}f=Q;for(let V=0;V<_;V++){let $=J[V];if($==="EN")J[V]=f==="L"?"L":"EN";else if($==="R"||$==="L")f=$}for(let V=0;V<_;V++){if(J[V]!=="ON")continue;let $=V+1;while($<_&&J[$]==="ON")$++;let u=V>0?J[V-1]:Q,q=$<_?J[$]:Q,D=u!=="L"?"R":"L";if(D===(q!=="L"?"R":"L"))for(let K=V;K<$;K++)J[K]=D;V=$-1}for(let V=0;V<_;V++)if(J[V]==="ON")J[V]=Z;for(let V=0;V<_;V++){let $=J[V];if((R[V]&1)===0){if($==="R")R[V]++;else if($==="AN"||$==="EN")R[V]+=2}else if($==="L"||$==="AN"||$==="EN")R[V]++}return R}function u0(O,_){let J=r0(O);if(J===null)return null;let Y=new Int8Array(_.length);for(let X=0;X<_.length;X++)Y[X]=J[_[X]];return Y}var a0=/[ \t\n\r\f]+/g,s0=/[\t\n\r\f]| {2,}|^ | $/;function d0(O){let _=O??"normal";return _==="pre-wrap"?{mode:_,preserveOrdinarySpaces:!0,preserveHardBreaks:!0}:{mode:_,preserveOrdinarySpaces:!1,preserveHardBreaks:!1}}function i0(O){if(!s0.test(O))return O;let _=O.replace(a0," ");if(_.charCodeAt(0)===32)_=_.slice(1);if(_.length>0&&_.charCodeAt(_.length-1)===32)_=_.slice(0,-1);return _}function t0(O){if(!/[\r\f]/.test(O))return O.replace(/\r\n/g,`
+`);return O.replace(/\r\n/g,`
+`).replace(/[\r\f]/g,`
+`)}var d=null,V0;function n0(){if(d===null)d=new Intl.Segmenter(V0,{granularity:"word"});return d}function z0(){d=null}function j0(O){let _=O&&O.length>0?O:void 0;if(V0===_)return;V0=_,d=null}var e0=/\p{Script=Arabic}/u,O0=/\p{M}/u,b0=/\p{Nd}/u;function X0(O){return e0.test(O)}function p(O){for(let _ of O){let J=_.codePointAt(0);if(J>=19968&&J<=40959||J>=13312&&J<=19903||J>=131072&&J<=173791||J>=173824&&J<=177983||J>=177984&&J<=178207||J>=178208&&J<=183983||J>=183984&&J<=191471||J>=196608&&J<=201551||J>=63744&&J<=64255||J>=194560&&J<=195103||J>=12288&&J<=12351||J>=12352&&J<=12447||J>=12448&&J<=12543||J>=44032&&J<=55215||J>=65280&&J<=65519)return!0}return!1}var $0=new Set(["，","．","！","：","；","？","、","。","・","）","〕","〉","》","」","』","】","〗","〙","〛","ー","々","〻","ゝ","ゞ","ヽ","ヾ"]),i=new Set(['"',"(","[","{","“","‘","«","‹","（","〔","〈","《","「","『","【","〖","〘","〚"]),Q0=new Set(["'","’"]),r=new Set([".",",","!","?",":",";","،","؛","؟","।","॥","၊","။","၌","၍","၏",")","]","}","%",'"',"”","’","»","›","…"]),OO=new Set([":",".","،","؛"]),_O=new Set(["၏"]),JO=new Set(["”","’","»","›","」","』","】","》","〉","〕","）"]);function RO(O){if(q0(O))return!0;let _=!1;for(let J of O){if(r.has(J)){_=!0;continue}if(_&&O0.test(J))continue;return!1}return _}function VO(O){for(let _ of O)if(!$0.has(_)&&!r.has(_))return!1;return O.length>0}function XO(O){if(q0(O))return!0;for(let _ of O)if(!i.has(_)&&!Q0.has(_)&&!O0.test(_))return!1;return O.length>0}function q0(O){let _=!1;for(let J of O){if(J==="\\"||O0.test(J))continue;if(i.has(J)||r.has(J)||Q0.has(J)){_=!0;continue}return!1}return _}function YO(O){let _=Array.from(O),J=_.length;while(J>0){let Y=_[J-1];if(O0.test(Y)){J--;continue}if(i.has(Y)||Q0.has(Y)){J--;continue}break}if(J<=0||J===_.length)return null;return{head:_.slice(0,J).join(""),tail:_.slice(J).join("")}}function ZO(O,_){if(O.length===0)return!1;for(let J of O)if(J!==_)return!1;return!0}function $O(O){if(!X0(O)||O.length===0)return!1;return OO.has(O[O.length-1])}function QO(O){if(O.length===0)return!1;return _O.has(O[O.length-1])}function qO(O){if(O.length<2||O[0]!==" ")return null;let _=O.slice(1);if(/^\p{M}+$/u.test(_))return{space:" ",marks:_};return null}function D0(O){for(let _=O.length-1;_>=0;_--){let J=O[_];if(JO.has(J))return!0;if(!r.has(J))return!1}return!1}function DO(O,_){if(_.preserveOrdinarySpaces||_.preserveHardBreaks){if(O===" ")return"preserved-space";if(O==="\t")return"tab";if(_.preserveHardBreaks&&O===`
+`)return"hard-break"}if(O===" ")return"space";if(O===" "||O===" "||O==="⁠"||O==="\uFEFF")return"glue";if(O==="​")return"zero-width-break";if(O==="­")return"soft-hyphen";return"text"}function NO(O,_,J,Y){let X=[],R=null,Z="",Q=J,f=!1,V=0;for(let $ of O){let u=DO($,Y),q=u==="text"&&_;if(R!==null&&u===R&&q===f){Z+=$,V+=$.length;continue}if(R!==null)X.push({text:Z,isWordLike:f,kind:R,start:Q});R=u,Z=$,Q=J+V,f=q,V+=$.length}if(R!==null)X.push({text:Z,isWordLike:f,kind:R,start:Q});return X}function Y0(O){return O==="space"||O==="preserved-space"||O==="zero-width-break"||O==="hard-break"}var fO=/^[A-Za-z][A-Za-z0-9+.-]*:$/;function HO(O,_){let J=O.texts[_];if(J.startsWith("www."))return!0;return fO.test(J)&&_+1<O.len&&O.kinds[_+1]==="text"&&O.texts[_+1]==="//"}function UO(O){return O.includes("?")&&(O.includes("://")||O.startsWith("www."))}function MO(O){let _=O.texts.slice(),J=O.isWordLike.slice(),Y=O.kinds.slice(),X=O.starts.slice();for(let Z=0;Z<O.len;Z++){if(Y[Z]!=="text"||!HO(O,Z))continue;let Q=Z+1;while(Q<O.len&&!Y0(Y[Q])){_[Z]+=_[Q],J[Z]=!0;let f=_[Q].includes("?");if(Y[Q]="text",_[Q]="",Q++,f)break}}let R=0;for(let Z=0;Z<_.length;Z++){let Q=_[Z];if(Q.length===0)continue;if(R!==Z)_[R]=Q,J[R]=J[Z],Y[R]=Y[Z],X[R]=X[Z];R++}return _.length=R,J.length=R,Y.length=R,X.length=R,{len:R,texts:_,isWordLike:J,kinds:Y,starts:X}}function CO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R];if(_.push(Z),J.push(O.isWordLike[R]),Y.push(O.kinds[R]),X.push(O.starts[R]),!UO(Z))continue;let Q=R+1;if(Q>=O.len||Y0(O.kinds[Q]))continue;let f="",V=O.starts[Q],$=Q;while($<O.len&&!Y0(O.kinds[$]))f+=O.texts[$],$++;if(f.length>0)_.push(f),J.push(!0),Y.push("text"),X.push(V),R=$-1}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}var FO=new Set([":","-","/","×",",",".","+","–","—"]),K0=/^[A-Za-z0-9_]+[,:;]*$/,vO=/[,:;]+$/;function E0(O){for(let _ of O)if(b0.test(_))return!0;return!1}function Z0(O){if(O.length===0)return!1;for(let _ of O){if(b0.test(_)||FO.has(_))continue;return!1}return!0}function uO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R],Q=O.kinds[R];if(Q==="text"&&Z0(Z)&&E0(Z)){let f=Z,V=R+1;while(V<O.len&&O.kinds[V]==="text"&&Z0(O.texts[V]))f+=O.texts[V],V++;_.push(f),J.push(!0),Y.push("text"),X.push(O.starts[R]),R=V-1;continue}_.push(Z),J.push(O.isWordLike[R]),Y.push(Q),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function KO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R],Q=O.kinds[R],f=O.isWordLike[R];if(Q==="text"&&f&&K0.test(Z)){let V=Z,$=R+1;while(vO.test(V)&&$<O.len&&O.kinds[$]==="text"&&O.isWordLike[$]&&K0.test(O.texts[$]))V+=O.texts[$],$++;_.push(V),J.push(!0),Y.push("text"),X.push(O.starts[R]),R=$-1;continue}_.push(Z),J.push(f),Y.push(Q),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function zO(O){let _=[],J=[],Y=[],X=[];for(let R=0;R<O.len;R++){let Z=O.texts[R];if(O.kinds[R]==="text"&&Z.includes("-")){let Q=Z.split("-"),f=Q.length>1;for(let V=0;V<Q.length;V++){let $=Q[V];if(!f)break;if($.length===0||!E0($)||!Z0($))f=!1}if(f){let V=0;for(let $=0;$<Q.length;$++){let u=Q[$],q=$<Q.length-1?`${u}-`:u;_.push(q),J.push(!0),Y.push("text"),X.push(O.starts[R]+V),V+=q.length}continue}}_.push(Z),J.push(O.isWordLike[R]),Y.push(O.kinds[R]),X.push(O.starts[R])}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function jO(O){let _=[],J=[],Y=[],X=[],R=0;while(R<O.len){let Z=O.texts[R],Q=O.isWordLike[R],f=O.kinds[R],V=O.starts[R];if(f==="glue"){let $=Z,u=V;R++;while(R<O.len&&O.kinds[R]==="glue")$+=O.texts[R],R++;if(R<O.len&&O.kinds[R]==="text")Z=$+O.texts[R],Q=O.isWordLike[R],f="text",V=u,R++;else{_.push($),J.push(!1),Y.push("glue"),X.push(u);continue}}else R++;if(f==="text")while(R<O.len&&O.kinds[R]==="glue"){let $="";while(R<O.len&&O.kinds[R]==="glue")$+=O.texts[R],R++;if(R<O.len&&O.kinds[R]==="text"){Z+=$+O.texts[R],Q=Q||O.isWordLike[R],R++;continue}Z+=$}_.push(Z),J.push(Q),Y.push(f),X.push(V)}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function bO(O){let _=O.texts.slice(),J=O.isWordLike.slice(),Y=O.kinds.slice(),X=O.starts.slice();for(let R=0;R<_.length-1;R++){if(Y[R]!=="text"||Y[R+1]!=="text")continue;if(!p(_[R])||!p(_[R+1]))continue;let Z=YO(_[R]);if(Z===null)continue;_[R]=Z.head,_[R+1]=Z.tail+_[R+1],X[R+1]=X[R]+Z.head.length}return{len:_.length,texts:_,isWordLike:J,kinds:Y,starts:X}}function EO(O,_,J){let Y=n0(),X=0,R=[],Z=[],Q=[],f=[];for(let q of Y.segment(O))for(let D of NO(q.segment,q.isWordLike??!1,q.index,J)){let b=D.kind==="text";if(_.carryCJKAfterClosingQuote&&b&&X>0&&Q[X-1]==="text"&&p(D.text)&&p(R[X-1])&&D0(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&VO(D.text)&&p(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&QO(R[X-1]))R[X-1]+=D.text,Z[X-1]=Z[X-1]||D.isWordLike;else if(b&&X>0&&Q[X-1]==="text"&&D.isWordLike&&X0(D.text)&&$O(R[X-1]))R[X-1]+=D.text,Z[X-1]=!0;else if(b&&!D.isWordLike&&X>0&&Q[X-1]==="text"&&D.text.length===1&&D.text!=="-"&&D.text!=="—"&&ZO(R[X-1],D.text))R[X-1]+=D.text;else if(b&&!D.isWordLike&&X>0&&Q[X-1]==="text"&&(RO(D.text)||D.text==="-"&&Z[X-1]))R[X-1]+=D.text;else R[X]=D.text,Z[X]=D.isWordLike,Q[X]=D.kind,f[X]=D.start,X++}for(let q=1;q<X;q++)if(Q[q]==="text"&&!Z[q]&&q0(R[q])&&Q[q-1]==="text")R[q-1]+=R[q],Z[q-1]=Z[q-1]||Z[q],R[q]="";for(let q=X-2;q>=0;q--)if(Q[q]==="text"&&!Z[q]&&XO(R[q])){let D=q+1;while(D<X&&R[D]==="")D++;if(D<X&&Q[D]==="text")R[D]=R[q]+R[D],f[D]=f[q],R[q]=""}let V=0;for(let q=0;q<X;q++){let D=R[q];if(D.length===0)continue;if(V!==q)R[V]=D,Z[V]=Z[q],Q[V]=Q[q],f[V]=f[q];V++}R.length=V,Z.length=V,Q.length=V,f.length=V;let $=jO({len:V,texts:R,isWordLike:Z,kinds:Q,starts:f}),u=bO(KO(zO(uO(CO(MO($))))));for(let q=0;q<u.len-1;q++){let D=qO(u.texts[q]);if(D===null)continue;if(u.kinds[q]!=="space"&&u.kinds[q]!=="preserved-space"||u.kinds[q+1]!=="text"||!X0(u.texts[q+1]))continue;u.texts[q]=D.space,u.isWordLike[q]=!1,u.kinds[q]=u.kinds[q]==="preserved-space"?"preserved-space":"space",u.texts[q+1]=D.marks+u.texts[q+1],u.starts[q+1]=u.starts[q]+D.space.length}return u}function GO(O,_){if(O.len===0)return[];if(!_.preserveHardBreaks)return[{startSegmentIndex:0,endSegmentIndex:O.len,consumedEndSegmentIndex:O.len}];let J=[],Y=0;for(let X=0;X<O.len;X++){if(O.kinds[X]!=="hard-break")continue;J.push({startSegmentIndex:Y,endSegmentIndex:X,consumedEndSegmentIndex:X+1}),Y=X+1}if(Y<O.len)J.push({startSegmentIndex:Y,endSegmentIndex:O.len,consumedEndSegmentIndex:O.len});return J}function N0(O,_,J="normal"){let Y=d0(J),X=Y.mode==="pre-wrap"?t0(O):i0(O);if(X.length===0)return{normalized:X,chunks:[],len:0,texts:[],isWordLike:[],kinds:[],starts:[]};let R=EO(X,_,Y);return{normalized:X,chunks:GO(R,Y),...R}}var a=null,f0=new Map,s=null,PO=/\p{Emoji_Presentation}/u,AO=/[\p{Emoji_Presentation}\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u,_0=null,H0=new Map;function U0(){if(a!==null)return a;if(typeof OffscreenCanvas<"u")return a=new OffscreenCanvas(1,1).getContext("2d"),a;if(typeof document<"u")return a=document.createElement("canvas").getContext("2d"),a;throw Error("Text measurement requires OffscreenCanvas or a DOM canvas context.")}function BO(O){let _=f0.get(O);if(!_)_=new Map,f0.set(O,_);return _}function x(O,_){let J=_.get(O);if(J===void 0)J={width:U0().measureText(O).width,containsCJK:p(O)},_.set(O,J);return J}function h(){if(s!==null)return s;if(typeof navigator>"u")return s={lineFitEpsilon:0.005,carryCJKAfterClosingQuote:!1,preferPrefixWidthsForBreakableRuns:!1,preferEarlySoftHyphenBreak:!1},s;let O=navigator.userAgent,J=navigator.vendor==="Apple Computer, Inc."&&O.includes("Safari/")&&!O.includes("Chrome/")&&!O.includes("Chromium/")&&!O.includes("CriOS/")&&!O.includes("FxiOS/")&&!O.includes("EdgiOS/"),Y=O.includes("Chrome/")||O.includes("Chromium/")||O.includes("CriOS/")||O.includes("Edg/");return s={lineFitEpsilon:J?0.015625:0.005,carryCJKAfterClosingQuote:Y,preferPrefixWidthsForBreakableRuns:J,preferEarlySoftHyphenBreak:J},s}function TO(O){let _=O.match(/(\d+(?:\.\d+)?)\s*px/);return _?parseFloat(_[1]):16}function M0(){if(_0===null)_0=new Intl.Segmenter(void 0,{granularity:"grapheme"});return _0}function wO(O){return PO.test(O)||O.includes("️")}function G0(O){return AO.test(O)}function yO(O,_){let J=H0.get(O);if(J!==void 0)return J;let Y=U0();Y.font=O;let X=Y.measureText("\uD83D\uDE00").width;if(J=0,X>_+0.5&&typeof document<"u"&&document.body!==null){let R=document.createElement("span");R.style.font=O,R.style.display="inline-block",R.style.visibility="hidden",R.style.position="absolute",R.textContent="\uD83D\uDE00",document.body.appendChild(R);let Z=R.getBoundingClientRect().width;if(document.body.removeChild(R),X-Z>0.5)J=X-Z}return H0.set(O,J),J}function LO(O){let _=0,J=M0();for(let Y of J.segment(O))if(wO(Y.segment))_++;return _}function WO(O,_){if(_.emojiCount===void 0)_.emojiCount=LO(O);return _.emojiCount}function g(O,_,J){if(J===0)return _.width;return _.width-WO(O,_)*J}function P0(O,_,J,Y){if(_.graphemeWidths!==void 0)return _.graphemeWidths;let X=[],R=M0();for(let Z of R.segment(O)){let Q=x(Z.segment,J);X.push(g(Z.segment,Q,Y))}return _.graphemeWidths=X.length>1?X:null,_.graphemeWidths}function A0(O,_,J,Y){if(_.graphemePrefixWidths!==void 0)return _.graphemePrefixWidths;let X=[],R=M0(),Z="";for(let Q of R.segment(O)){Z+=Q.segment;let f=x(Z,J);X.push(g(Z,f,Y))}return _.graphemePrefixWidths=X.length>1?X:null,_.graphemePrefixWidths}function B0(O,_){let J=U0();J.font=O;let Y=BO(O),X=TO(O),R=_?yO(O,X):0;return{cache:Y,fontSize:X,emojiCorrection:R}}function T0(){f0.clear(),H0.clear(),_0=null}function m(O){return O==="space"||O==="preserved-space"||O==="tab"||O==="zero-width-break"||O==="soft-hyphen"}function SO(O){return O==="space"}function w0(O,_){if(_<=0)return 0;let J=O%_;if(Math.abs(J)<=0.000001)return _;return _-J}function t(O,_,J,Y){if(!Y||_===null)return O[J];return _[J]-(J>0?_[J-1]:0)}function y0(O,_,J,Y,X,R){let Z=0,Q=_;while(Z<O.length){let f=R?_+O[Z]:Q+O[Z];if((Z+1<O.length?f+X:f)>J+Y)break;Q=f,Z++}return{fitCount:Z,fittedWidth:Q}}function L0(O,_){for(let J=0;J<O.chunks.length;J++){let Y=O.chunks[J];if(_<Y.consumedEndSegmentIndex)return J}return-1}function kO(O,_){let{segmentIndex:J,graphemeIndex:Y}=_;if(J>=O.widths.length)return null;if(Y>0)return _;let X=L0(O,J);if(X<0)return null;let R=O.chunks[X];if(R.startSegmentIndex===R.endSegmentIndex&&J===R.startSegmentIndex)return{segmentIndex:J,graphemeIndex:0};if(J<R.startSegmentIndex)J=R.startSegmentIndex;while(J<R.endSegmentIndex){let Z=O.kinds[J];if(Z!=="space"&&Z!=="zero-width-break"&&Z!=="soft-hyphen")return{segmentIndex:J,graphemeIndex:0};J++}if(R.consumedEndSegmentIndex>=O.widths.length)return null;return{segmentIndex:R.consumedEndSegmentIndex,graphemeIndex:0}}function W0(O,_){if(O.simpleLineWalkFastPath)return IO(O,_);return J0(O,_)}function IO(O,_){let{widths:J,kinds:Y,breakableWidths:X,breakablePrefixWidths:R}=O;if(J.length===0)return 0;let Z=h(),Q=Z.lineFitEpsilon,f=0,V=0,$=!1;function u(q){let D=J[q];if(D>_&&X[q]!==null){let b=X[q],K=R[q]??null;V=0;for(let j=0;j<b.length;j++){let B=t(b,K,j,Z.preferPrefixWidthsForBreakableRuns);if(V>0&&V+B>_+Q)f++,V=B;else{if(V===0)f++;V+=B}}}else V=D,f++;$=!0}for(let q=0;q<J.length;q++){let D=J[q],b=Y[q];if(!$){u(q);continue}let K=V+D;if(K>_+Q){if(SO(b))continue;V=0,$=!1,u(q);continue}V=K}if(!$)return f+1;return f}function cO(O,_,J){let{widths:Y,kinds:X,breakableWidths:R,breakablePrefixWidths:Z}=O;if(Y.length===0)return 0;let Q=h(),f=Q.lineFitEpsilon,V=0,$=0,u=!1,q=0,D=0,b=0,K=0,j=-1,B=0;function k(){j=-1,B=0}function y(H=b,z=K,W=$){V++,J?.({startSegmentIndex:q,startGraphemeIndex:D,endSegmentIndex:H,endGraphemeIndex:z,width:W}),$=0,u=!1,k()}function A(H,z){u=!0,q=H,D=0,b=H+1,K=0,$=z}function T(H,z,W){u=!0,q=H,D=z,b=H,K=z+1,$=W}function L(H,z){if(!u){A(H,z);return}$+=z,b=H+1,K=0}function C(H,z){if(!m(X[H]))return;j=H+1,B=$-z}function F(H){P(H,0)}function P(H,z){let W=R[H],c=Z[H]??null;for(let I=z;I<W.length;I++){let o=t(W,c,I,Q.preferPrefixWidthsForBreakableRuns);if(!u){T(H,I,o);continue}if($+o>_+f)y(),T(H,I,o);else $+=o,b=H,K=I+1}if(u&&b===H&&K===W.length)b=H+1,K=0}let E=0;while(E<Y.length){let H=Y[E],z=X[E];if(!u){if(H>_&&R[E]!==null)F(E);else A(E,H);C(E,H),E++;continue}if($+H>_+f){if(m(z)){L(E,H),y(E+1,0,$-H),E++;continue}if(j>=0){y(j,0,B);continue}if(H>_&&R[E]!==null){y(),F(E),E++;continue}y();continue}L(E,H),C(E,H),E++}if(u)y();return V}function J0(O,_,J){if(O.simpleLineWalkFastPath)return cO(O,_,J);let{widths:Y,lineEndFitAdvances:X,lineEndPaintAdvances:R,kinds:Z,breakableWidths:Q,breakablePrefixWidths:f,discretionaryHyphenWidth:V,tabStopAdvance:$,chunks:u}=O;if(Y.length===0||u.length===0)return 0;let q=h(),D=q.lineFitEpsilon,b=0,K=0,j=!1,B=0,k=0,y=0,A=0,T=-1,L=0,C=0,F=null;function P(){T=-1,L=0,C=0,F=null}function E(N=y,M=A,v=K){b++,J?.({startSegmentIndex:B,startGraphemeIndex:k,endSegmentIndex:N,endGraphemeIndex:M,width:v}),K=0,j=!1,P()}function H(N,M){j=!0,B=N,k=0,y=N+1,A=0,K=M}function z(N,M,v){j=!0,B=N,k=M,y=N,A=M+1,K=v}function W(N,M){if(!j){H(N,M);return}K+=M,y=N+1,A=0}function c(N,M){if(!m(Z[N]))return;let v=Z[N]==="tab"?0:X[N],w=Z[N]==="tab"?M:R[N];T=N+1,L=K-M+v,C=K-M+w,F=Z[N]}function I(N){o(N,0)}function o(N,M){let v=Q[N],w=f[N]??null;for(let G=M;G<v.length;G++){let l=t(v,w,G,q.preferPrefixWidthsForBreakableRuns);if(!j){z(N,G,l);continue}if(K+l>_+D)E(),z(N,G,l);else K+=l,y=N,A=G+1}if(j&&y===N&&A===v.length)y=N+1,A=0}function S(N){if(F!=="soft-hyphen")return!1;let M=Q[N];if(M===null)return!1;let v=q.preferPrefixWidthsForBreakableRuns?f[N]??M:M,w=v!==M,{fitCount:G,fittedWidth:l}=y0(v,K,_,D,V,w);if(G===0)return!1;if(K=l,y=N,A=G,P(),G===M.length)return y=N+1,A=0,!0;return E(N,G,l+V),o(N,G),!0}function U(N){b++,J?.({startSegmentIndex:N.startSegmentIndex,startGraphemeIndex:0,endSegmentIndex:N.consumedEndSegmentIndex,endGraphemeIndex:0,width:0}),P()}for(let N=0;N<u.length;N++){let M=u[N];if(M.startSegmentIndex===M.endSegmentIndex){U(M);continue}j=!1,K=0,B=M.startSegmentIndex,k=0,y=M.startSegmentIndex,A=0,P();let v=M.startSegmentIndex;while(v<M.endSegmentIndex){let w=Z[v],G=w==="tab"?w0(K,$):Y[v];if(w==="soft-hyphen"){if(j)y=v+1,A=0,T=v+1,L=K+V,C=K+V,F=w;v++;continue}if(!j){if(G>_&&Q[v]!==null)I(v);else H(v,G);c(v,G),v++;continue}if(K+G>_+D){let n=K+(w==="tab"?0:X[v]),e=K+(w==="tab"?G:R[v]);if(F==="soft-hyphen"&&q.preferEarlySoftHyphenBreak&&L<=_+D){E(T,0,C);continue}if(F==="soft-hyphen"&&S(v)){v++;continue}if(m(w)&&n<=_+D){W(v,G),E(v+1,0,e),v++;continue}if(T>=0&&L<=_+D){E(T,0,C);continue}if(G>_&&Q[v]!==null){E(),I(v),v++;continue}E();continue}W(v,G),c(v,G),v++}if(j){let w=T===M.consumedEndSegmentIndex?C:K;E(M.consumedEndSegmentIndex,0,w)}}return b}function S0(O,_,J){let Y=kO(O,_);if(Y===null)return null;if(O.simpleLineWalkFastPath)return oO(O,Y,J);let X=L0(O,Y.segmentIndex);if(X<0)return null;let R=O.chunks[X];if(R.startSegmentIndex===R.endSegmentIndex)return{startSegmentIndex:R.startSegmentIndex,startGraphemeIndex:0,endSegmentIndex:R.consumedEndSegmentIndex,endGraphemeIndex:0,width:0};let{widths:Z,lineEndFitAdvances:Q,lineEndPaintAdvances:f,kinds:V,breakableWidths:$,breakablePrefixWidths:u,discretionaryHyphenWidth:q,tabStopAdvance:D}=O,b=h(),K=b.lineFitEpsilon,j=0,B=!1,k=Y.segmentIndex,y=Y.graphemeIndex,A=k,T=y,L=-1,C=0,F=0,P=null;function E(){L=-1,C=0,F=0,P=null}function H(U=A,N=T,M=j){if(!B)return null;return{startSegmentIndex:k,startGraphemeIndex:y,endSegmentIndex:U,endGraphemeIndex:N,width:M}}function z(U,N){B=!0,A=U+1,T=0,j=N}function W(U,N,M){B=!0,A=U,T=N+1,j=M}function c(U,N){if(!B){z(U,N);return}j+=N,A=U+1,T=0}function I(U,N){if(!m(V[U]))return;let M=V[U]==="tab"?0:Q[U],v=V[U]==="tab"?N:f[U];L=U+1,C=j-N+M,F=j-N+v,P=V[U]}function o(U,N){let M=$[U],v=u[U]??null;for(let w=N;w<M.length;w++){let G=t(M,v,w,b.preferPrefixWidthsForBreakableRuns);if(!B){W(U,w,G);continue}if(j+G>J+K)return H();j+=G,A=U,T=w+1}if(B&&A===U&&T===M.length)A=U+1,T=0;return null}function S(U){if(P!=="soft-hyphen"||L<0)return null;let N=$[U]??null;if(N!==null){let M=b.preferPrefixWidthsForBreakableRuns?u[U]??N:N,v=M!==N,{fitCount:w,fittedWidth:G}=y0(M,j,J,K,q,v);if(w===N.length)return j=G,A=U+1,T=0,E(),null;if(w>0)return H(U,w,G+q)}if(C<=J+K)return H(L,0,F);return null}for(let U=Y.segmentIndex;U<R.endSegmentIndex;U++){let N=V[U],M=U===Y.segmentIndex?Y.graphemeIndex:0,v=N==="tab"?w0(j,D):Z[U];if(N==="soft-hyphen"&&M===0){if(B)A=U+1,T=0,L=U+1,C=j+q,F=j+q,P=N;continue}if(!B){if(M>0){let G=o(U,M);if(G!==null)return G}else if(v>J&&$[U]!==null){let G=o(U,0);if(G!==null)return G}else z(U,v);I(U,v);continue}if(j+v>J+K){let G=j+(N==="tab"?0:Q[U]),l=j+(N==="tab"?v:f[U]);if(P==="soft-hyphen"&&b.preferEarlySoftHyphenBreak&&C<=J+K)return H(L,0,F);let n=S(U);if(n!==null)return n;if(m(N)&&G<=J+K)return c(U,v),H(U+1,0,l);if(L>=0&&C<=J+K)return H(L,0,F);if(v>J&&$[U]!==null){let e=H();if(e!==null)return e;let v0=o(U,0);if(v0!==null)return v0}return H()}c(U,v),I(U,v)}if(L===R.consumedEndSegmentIndex&&T===0)return H(R.consumedEndSegmentIndex,0,F);return H(R.consumedEndSegmentIndex,0,j)}function oO(O,_,J){let{widths:Y,kinds:X,breakableWidths:R,breakablePrefixWidths:Z}=O,Q=h(),f=Q.lineFitEpsilon,V=0,$=!1,u=_.segmentIndex,q=_.graphemeIndex,D=u,b=q,K=-1,j=0;function B(C=D,F=b,P=V){if(!$)return null;return{startSegmentIndex:u,startGraphemeIndex:q,endSegmentIndex:C,endGraphemeIndex:F,width:P}}function k(C,F){$=!0,D=C+1,b=0,V=F}function y(C,F,P){$=!0,D=C,b=F+1,V=P}function A(C,F){if(!$){k(C,F);return}V+=F,D=C+1,b=0}function T(C,F){if(!m(X[C]))return;K=C+1,j=V-F}function L(C,F){let P=R[C],E=Z[C]??null;for(let H=F;H<P.length;H++){let z=t(P,E,H,Q.preferPrefixWidthsForBreakableRuns);if(!$){y(C,H,z);continue}if(V+z>J+f)return B();V+=z,D=C,b=H+1}if($&&D===C&&b===P.length)D=C+1,b=0;return null}for(let C=_.segmentIndex;C<Y.length;C++){let F=Y[C],P=X[C],E=C===_.segmentIndex?_.graphemeIndex:0;if(!$){if(E>0){let z=L(C,E);if(z!==null)return z}else if(F>J&&R[C]!==null){let z=L(C,0);if(z!==null)return z}else k(C,F);T(C,F);continue}if(V+F>J+f){if(m(P))return A(C,F),B(C+1,0,V-F);if(K>=0)return B(K,0,j);if(F>J&&R[C]!==null){let z=B();if(z!==null)return z;let W=L(C,0);if(W!==null)return W}return B()}A(C,F),T(C,F)}return B()}var R0=null,C0=new WeakMap;function I0(){if(R0===null)R0=new Intl.Segmenter(void 0,{granularity:"grapheme"});return R0}function lO(O){if(O)return{widths:[],lineEndFitAdvances:[],lineEndPaintAdvances:[],kinds:[],simpleLineWalkFastPath:!0,segLevels:null,breakableWidths:[],breakablePrefixWidths:[],discretionaryHyphenWidth:0,tabStopAdvance:0,chunks:[],segments:[]};return{widths:[],lineEndFitAdvances:[],lineEndPaintAdvances:[],kinds:[],simpleLineWalkFastPath:!0,segLevels:null,breakableWidths:[],breakablePrefixWidths:[],discretionaryHyphenWidth:0,tabStopAdvance:0,chunks:[]}}function c0(O,_,J){let Y=I0(),X=h(),{cache:R,emojiCorrection:Z}=B0(_,G0(O.normalized)),Q=g("-",x("-",R),Z),V=g(" ",x(" ",R),Z)*8;if(O.len===0)return lO(J);let $=[],u=[],q=[],D=[],b=O.chunks.length<=1,K=J?[]:null,j=[],B=[],k=J?[]:null,y=Array.from({length:O.len}),A=Array.from({length:O.len});function T(F,P,E,H,z,W,c,I){if(z!=="text"&&z!=="space"&&z!=="zero-width-break")b=!1;if($.push(P),u.push(E),q.push(H),D.push(z),K?.push(W),j.push(c),B.push(I),k!==null)k.push(F)}for(let F=0;F<O.len;F++){y[F]=$.length;let P=O.texts[F],E=O.isWordLike[F],H=O.kinds[F],z=O.starts[F];if(H==="soft-hyphen"){T(P,0,Q,Q,H,z,null,null),A[F]=$.length;continue}if(H==="hard-break"){T(P,0,0,0,H,z,null,null),A[F]=$.length;continue}if(H==="tab"){T(P,0,0,0,H,z,null,null),A[F]=$.length;continue}let W=x(P,R);if(H==="text"&&W.containsCJK){let S="",U=0;for(let N of Y.segment(P)){let M=N.segment;if(S.length===0){S=M,U=N.index;continue}if(i.has(S)||$0.has(M)||r.has(M)||X.carryCJKAfterClosingQuote&&p(M)&&D0(S)){S+=M;continue}let v=x(S,R),w=g(S,v,Z);T(S,w,w,w,"text",z+U,null,null),S=M,U=N.index}if(S.length>0){let N=x(S,R),M=g(S,N,Z);T(S,M,M,M,"text",z+U,null,null)}A[F]=$.length;continue}let c=g(P,W,Z),I=H==="space"||H==="preserved-space"||H==="zero-width-break"?0:c,o=H==="space"||H==="zero-width-break"?0:c;if(E&&P.length>1){let S=P0(P,W,R,Z),U=X.preferPrefixWidthsForBreakableRuns?A0(P,W,R,Z):null;T(P,c,I,o,H,z,S,U)}else T(P,c,I,o,H,z,null,null);A[F]=$.length}let L=hO(O.chunks,y,A),C=K===null?null:u0(O.normalized,K);if(k!==null)return{widths:$,lineEndFitAdvances:u,lineEndPaintAdvances:q,kinds:D,simpleLineWalkFastPath:b,segLevels:C,breakableWidths:j,breakablePrefixWidths:B,discretionaryHyphenWidth:Q,tabStopAdvance:V,chunks:L,segments:k};return{widths:$,lineEndFitAdvances:u,lineEndPaintAdvances:q,kinds:D,simpleLineWalkFastPath:b,segLevels:C,breakableWidths:j,breakablePrefixWidths:B,discretionaryHyphenWidth:Q,tabStopAdvance:V,chunks:L}}function hO(O,_,J){let Y=[];for(let X=0;X<O.length;X++){let R=O[X],Z=R.startSegmentIndex<_.length?_[R.startSegmentIndex]:J[J.length-1]??0,Q=R.endSegmentIndex<_.length?_[R.endSegmentIndex]:J[J.length-1]??0,f=R.consumedEndSegmentIndex<_.length?_[R.consumedEndSegmentIndex]:J[J.length-1]??0;Y.push({startSegmentIndex:Z,endSegmentIndex:Q,consumedEndSegmentIndex:f})}return Y}function o0(O,_,J,Y){let X=N0(O,h(),Y?.whiteSpace);return c0(X,_,J)}function V1(O,_,J){let Y=performance.now(),X=N0(O,h(),J?.whiteSpace),R=performance.now(),Z=c0(X,_,!1),Q=performance.now(),f=0;for(let V of Z.breakableWidths)if(V!==null)f++;return{analysisMs:R-Y,measureMs:Q-R,totalMs:Q-Y,analysisSegments:X.len,preparedSegments:Z.widths.length,breakableSegments:f}}function X1(O,_,J){return o0(O,_,!1,J)}function Y1(O,_,J){return o0(O,_,!0,J)}function F0(O){return O}function Z1(O,_,J){let Y=W0(F0(O),_);return{lineCount:Y,height:Y*J}}function k0(O,_,J){let Y=J.get(O);if(Y!==void 0)return Y;Y=[];let X=I0();for(let R of X.segment(_[O]))Y.push(R.segment);return J.set(O,Y),Y}function l0(O){let _=C0.get(O);if(_!==void 0)return _;return _=new Map,C0.set(O,_),_}function pO(O,_,J,Y){return Y>0&&O[Y-1]==="soft-hyphen"&&!(_===Y&&J>0)}function xO(O,_,J,Y,X,R,Z){let Q="",f=pO(_,Y,X,R);for(let V=Y;V<R;V++){if(_[V]==="soft-hyphen"||_[V]==="hard-break")continue;if(V===Y&&X>0)Q+=k0(V,O,J).slice(X).join("");else Q+=O[V]}if(Z>0){if(f)Q+="-";Q+=k0(R,O,J).slice(Y===R?X:0,Z).join("")}else if(f)Q+="-";return Q}function h0(O,_,J,Y,X,R,Z){return{text:xO(O.segments,O.kinds,_,Y,X,R,Z),width:J,start:{segmentIndex:Y,graphemeIndex:X},end:{segmentIndex:R,graphemeIndex:Z}}}function gO(O,_,J){return h0(O,_,J.width,J.startSegmentIndex,J.startGraphemeIndex,J.endSegmentIndex,J.endGraphemeIndex)}function p0(O){return{width:O.width,start:{segmentIndex:O.startSegmentIndex,graphemeIndex:O.startGraphemeIndex},end:{segmentIndex:O.endSegmentIndex,graphemeIndex:O.endGraphemeIndex}}}function mO(O,_,J){let Y=S0(O,_,J);if(Y===null)return null;return p0(Y)}function rO(O,_){return h0(O,l0(O),_.width,_.start.segmentIndex,_.start.graphemeIndex,_.end.segmentIndex,_.end.graphemeIndex)}function $1(O,_,J){if(O.widths.length===0)return 0;return J0(F0(O),_,(Y)=>{J(p0(Y))})}function Q1(O,_,J){let Y=mO(O,_,J);if(Y===null)return null;return rO(O,Y)}function q1(O,_,J){let Y=[];if(O.widths.length===0)return{lineCount:0,height:0,lines:Y};let X=l0(O),R=J0(F0(O),_,(Z)=>{Y.push(gO(O,X,Z))});return{lineCount:R,height:R*J,lines:Y}}function aO(){z0(),R0=null,C0=new WeakMap,T0()}function D1(O){j0(O),aO()}const walkLineRanges = $1;
+const setLocale = D1;
+const profilePrepare = V1;
+const prepareWithSegments = Y1;
+const prepare = X1;
+const layoutWithLines = q1;
+const layoutNextLine = Q1;
+const layout = Z1;
+const clearCache = aO;
+
+
+// ---- motion: content visible by default; animate only once script is ready
+document.documentElement.classList.add('motion-ready');
+
+// ---- theme
+const root = document.documentElement;
+for (const b of document.querySelectorAll('[data-theme-set]')) {
+  b.addEventListener('click', () => {
+    root.dataset.theme = b.dataset.themeSet;
+    for (const o of document.querySelectorAll('[data-theme-set]')) o.setAttribute('aria-pressed', String(o === b));
+  });
+}
+
+// ---- Pretext: does each instruction fit its line budget at the chosen text size?
+await document.fonts.ready;
+const els = [...document.querySelectorAll('[data-pretext]')];
+const prepared = new Map();
+function prep(el) {
+  const cs = getComputedStyle(el);
+  prepared.set(el, prepare(el.textContent.trim(), `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`));
+}
+function relayout() {
+  for (const el of els) {
+    const cs = getComputedStyle(el);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25;
+    const { lineCount } = layout(prepared.get(el), el.clientWidth, lh);
+    const max = Number(el.dataset.maxLines || 99);
+    el.classList.toggle('over', lineCount > max);
+    el.dataset.lines = String(lineCount);
+  }
+}
+els.forEach(prep);
+relayout();
+new ResizeObserver(() => relayout()).observe(document.body);
+for (const el of els) {
+  new MutationObserver(() => { prep(el); relayout(); }).observe(el, { characterData: true, subtree: true, childList: true });
+}
+
+// ---- in-app text size (1.0 / 1.15 / 1.3)
+for (const b of document.querySelectorAll('[data-ts]')) {
+  b.addEventListener('click', () => {
+    for (const ph of document.querySelectorAll('.ph')) ph.style.setProperty('--ts', b.dataset.ts);
+    document.body.dataset.ts = b.dataset.ts;
+    for (const o of document.querySelectorAll('[data-ts]')) o.setAttribute('aria-pressed', String(o === b));
+    els.forEach(prep);
+    relayout();
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 470 128" width="470" height="128" role="img" aria-label="nirva निर्वा">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wght@800&amp;family=Anek+Devanagari:wght@800&amp;display=block');</style>
+  <rect x="16" y="97" width="292" height="9.5" rx="1.5" fill="#1F1A17"/>
+  <text x="20" y="150" font-family="Anek Latin" font-weight="800" font-size="104" fill="#1F1A17">nırva</text>
+  <text x="300" y="150" font-family="Anek Devanagari" font-weight="800" font-size="80" fill="#1F1A17">निर्वा</text>
+  <g transform="translate(72 48) scale(0.44)"><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" fill="none" stroke="#D1106F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="14" fill="#1F1A17"/></g>
+</svg>

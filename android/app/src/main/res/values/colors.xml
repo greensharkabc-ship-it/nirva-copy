@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens from DESIGN.md (Parchi) -->
+<resources>
+    <color name="parchi">#FFE680</color>
+    <color name="parchi_fold">#F2CC4A</color>
+    <color name="ink">#1F1A17</color>
+    <color name="pencil">#5C534C</color>
+    <color name="rani">#D1106F</color>
+    <color name="paper">#FFFCF5</color>
+    <color name="rule">#E6E1D8</color>
+</resources>

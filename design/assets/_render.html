@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nirva asset render sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=block" rel="stylesheet">
+<style>
+body{margin:0;padding:20px;background:#888;font-family:'Anek Latin','Anek Devanagari',sans-serif}
+.a{margin:0 0 20px;position:relative;overflow:hidden}
+.icon{background:#FFE680;display:grid;place-items:center}
+.icon svg{width:62%;height:62%}
+#feature{width:1024px;height:500px;background:#FFE680;color:#1F1A17;display:grid;grid-template-columns:1fr 360px;align-items:center;padding:0 64px;box-sizing:border-box}
+#feature .hd{font-family:'Anek Devanagari';font-weight:800;font-size:60px;line-height:1.15;margin:26px 0 10px}
+#feature .sub{font-weight:600;font-size:30px;line-height:1.3;color:#5C534C;margin:0}
+#feature .art{display:grid;place-items:center}
+.white{background:#fff;display:grid;place-items:center}
+.inkbg{background:#1F1A17;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" fill="none" stroke="#D1106F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="51" r="14" fill="#1F1A17"/></symbol>
+<symbol id="lockup-ink" viewBox="0 40 470 128"><rect x="16" y="97" width="292" height="9.5" rx="1.5" fill="#1F1A17"/><text x="20" y="150" font-family="Anek Latin" font-weight="800" font-size="104" fill="#1F1A17">nırva</text><text x="300" y="150" font-family="Anek Devanagari" font-weight="800" font-size="80" fill="#1F1A17">निर्वा</text><use href="#mark" x="72" y="48" width="44" height="44"/></symbol>
+<symbol id="lockup-paper" viewBox="0 40 470 128"><rect x="16" y="97" width="292" height="9.5" rx="1.5" fill="#FFFFFF"/><text x="20" y="150" font-family="Anek Latin" font-weight="800" font-size="104" fill="#FFFFFF">nırva</text><text x="300" y="150" font-family="Anek Devanagari" font-weight="800" font-size="80" fill="#FFFFFF">निर्वा</text><g transform="translate(72 48) scale(.44)"><path d="M74 20C95 33 94 70 63 83C35 94 8 76 10 49C12 24 38 8 63 15C73 18 80 24 84 31" fill="none" stroke="#D1106F" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="51" r="14" fill="#FFFFFF"/></g></symbol>
+</defs></svg>
+
+<div class="a icon" id="play-icon" style="width:512px;height:512px"><svg><use href="#mark"/></svg></div>
+<div class="a icon" id="icon192" style="width:192px;height:192px"><svg><use href="#mark"/></svg></div>
+<div class="a white" id="mark512" style="width:512px;height:512px"><svg width="380" height="380"><use href="#mark"/></svg></div>
+<div class="a white" id="lockup-ink-png" style="width:1000px;height:300px"><svg width="880" height="240"><use href="#lockup-ink"/></svg></div>
+<div class="a inkbg" id="lockup-paper-png" style="width:1000px;height:300px"><svg width="880" height="240"><use href="#lockup-paper"/></svg></div>
+<div class="a" id="feature">
+  <div>
+    <svg width="300" height="82" aria-label="nirva निर्वा"><use href="#lockup-ink"/></svg>
+    <p class="hd">फ़ोन में अटक गए?<br>डॉट दबाइए, बोलिए।</p>
+    <p class="sub">Nirva dikhata hai kahan dabana hai. Aaram se, aapki bhasha mein.</p>
+  </div>
+  <div class="art"><svg width="300" height="300"><use href="#mark"/></svg></div>
+</div>
+</body>
+</html>
