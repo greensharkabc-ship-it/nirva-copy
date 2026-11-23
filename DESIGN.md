@@ -200,14 +200,17 @@ components:
 - **Primary button:** ink fill, parchi text, 60dp tall. Pressed: moves 2dp down, shadow removed. Focus: 3px rani outline offset 3dp. Disabled: 45% opacity plus the words "Abhi nahi ho sakta".
 - **Secondary button:** white fill, ink text, 2.5dp ink border, 56dp tall.
 - **Quiet button:** underlined ink words, 52dp tall, for the third choice only ("Aap hi kar dijiye").
-- **Chit (guide card):** label row (mark, "Step n / N", close button 44dp), instruction, then buttons. One instruction per chit.
+- **Voice first (overlays):** Nirva says every step aloud, so the screen over another app shows as little as possible. The user must always see the app they are using.
+- **Caption strip (guide step):** a parchi subtitle strip, full width minus 10dp margins, docked top or bottom away from the target. Speaker mark plus "2/4" on the left, the instruction (19sp, 700, up to 4 lines) in the middle, "Band karein" (56dp, words) on the right. Tapping the words plays them again. About 80 to 110dp tall, never half the screen. Done and error messages use the same strip; "Ho gaya" fades after 9s.
+- **Bubble:** one short parchi line beside the dot for states ("Boliye, hum sun rahe hain", "Ek second...", "Shabash..."). Not touchable; replaced by the caption strip when a step arrives.
+- **Chit (big card):** only for the stop card now; guide steps use the caption strip.
 - **Highlight loop + pointer tag:** loop around the real button; tag "Yahan dabaiye" (white on rani, ink edge, pointer triangle) placed above or below the loop, never covering it.
-- **Listening sheet:** title, breathing dot, "Aapne kaha" plus live transcript, then "Bas, bol diya" and "Band karein".
+- **Listening:** no sheet. A soft "ting" means "speak now"; the dot gets a breathing rani ring and the bubble says "Boliye, hum sun rahe hain". It stops by itself after a pause; tapping the dot again means "Bas, bol diya".
 - **Consent sheet:** task name, three plain promises (what Nirva presses, what you choose, that it asks before sending), then yes and no.
 - **Done chit:** pink loop around an ink tick, "Ho gaya", one-line summary.
 - **Stop card (hazard):** ink background, parchi text, hand icon plus the word "Ruko", explanation, one yellow button "Samajh gaya".
 - **Not understood:** "Koi baat nahi", three likely tasks as secondary buttons, quiet "Dobara boliye".
-- **Floating dot:** parchi circle, ink mic, white ring, ink edge. Breathes (scale 1.0 to 1.07, 1.8s) only while listening.
+- **Floating dot:** parchi circle, ink mic, white ring, ink edge. A rani ring breathes around it only while listening. Tap to talk. It can be dragged anywhere (optional, never required); on release it snaps to the nearer side edge and remembers the spot. After 6s idle it tucks about 40% past the edge at 55% opacity, and one tap on the visible part still starts listening.
 - **Segmented control:** ink outline; the selected segment fills parchi.
 - **Toggle:** ink track, parchi knob, and the word "Haan" or "Nahin" beside it.
 - **States every component needs:** loading ("Ek second..."), offline ("Internet nahi mil raha"), error without blame, and the largest text size.
@@ -225,14 +228,15 @@ components:
 - Don't use photos or illustrations of elderly people, stock or drawn.
 - Don't pulse, flash or loop animations on the target; no glowing circles.
 - Don't put a card inside a chit; use plain text blocks inside it.
-- Don't use long-press, swipe, drag or double-tap anywhere.
+- Don't use long-press, swipe, drag or double-tap for anything the user needs. The one exception: the dot can be dragged to move it, because tapping already does everything.
+- Don't cover the host app with large cards during guidance; use the caption strip (the stop card is the only big card).
 
 ## Motion
 
 - **Approach:** minimal-functional.
 - **Easing:** enter(ease-out) exit(ease-out) move(ease-in-out)
 - **Duration:** micro(80ms) short(200ms) medium(300ms) long(600ms)
-- Sheets slide up in 300ms; chits fade and settle 8dp in 200ms.
+- Sheets slide up in 300ms; chits fade and settle 8dp in 200ms. The dot tucks and returns in 250ms.
 - **The one authored moment:** the rani loop draws itself around the target in 600ms, starting 400ms after the chit appears, like a finger circling the button, then stays still.
 - Respect the system "remove animations" setting: the loop appears already drawn and the dot does not breathe.
 
@@ -242,5 +246,7 @@ components:
 | 2026-11-22 | Initial design system created ("Parchi") | Created by /design-consultation from PRD.md, research on senior launchers and Indian voice apps, and the memorable thing "a patient helper beside me". Parchi concept and pink loop proposed by an independent Claude subagent voice; Codex voice unavailable (model config). User asked for a fresh identity, not the v1 orange and royal blue. |
 | 2026-11-22 | One family (Anek) for all scripts instead of Baloo 2 | Baloo-style rounded headings were in v1; Anek covers Latin, Devanagari, Bangla and Tamil as one design. |
 | 2026-11-22 | No green, red or blue for Nirva states | Keeps Nirva distinct from WhatsApp, YouTube and Facebook while it sits on top of them. |
+| 2026-11-23 | Voice first: caption strip and bubble replace the guide chit and listening sheet over other apps | User testing: "half of the display was occupied by the Nirva UI, I was not able to see anything; this product is voice first." Steps are spoken (Sarvam, voice "Simran"), so the screen only needs a short subtitle. |
+| 2026-11-23 | The dot can be dragged and tucks away when idle | User asked for a movable dot and said an always-full dot looks odd. Drag is optional (tap does everything), snaps to an edge, and is remembered. |
 | 2026-11-22 | Paper is warm white #FFFCF5, not #FFFFFF | Found by /design-html lint: pure white reads harsh next to parchi; contrast stays above 17:1. |
 | 2026-11-22 | Compact layouts at bigger text sizes, never scrolling | Pretext fit check in design/index.html showed the language and permission screens overflowing at 1.15x and 1.3x. |

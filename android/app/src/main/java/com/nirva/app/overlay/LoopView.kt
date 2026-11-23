@@ -36,19 +36,23 @@ class LoopView(context: Context) : View(context) {
     private val pink = stroke(Parchi.RANI)
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        // keep stroke inside the view: the path spans roughly 8..95 of its 100-unit box
-        val inset = 0.08f
+        // Same stroke on a small icon or a wide bar: thickness follows the short side, within 3.5-6dp.
+        val d = resources.displayMetrics.density
+        val base = (minOf(w, h) * 0.055f).coerceIn(3.5f * d, 6f * d)
+        pink.strokeWidth = base
+        whiteHalo.strokeWidth = base * 1.6f
+        inkHalo.strokeWidth = base * 1.9f
+        // The path spans about 8..95 of its 100-unit box; stretch that span to the view, keeping the halo inside.
+        val pad = inkHalo.strokeWidth / 2 + 1
+        val sx = (w - 2 * pad) / 87f
+        val sy = (h - 2 * pad) / 87f
         val m = Matrix().apply {
-            setScale(w * (1 - 2 * inset) / 100f, h * (1 - 2 * inset) / 100f)
-            postTranslate(w * inset, h * inset)
+            setScale(sx, sy)
+            postTranslate(pad - 8 * sx, pad - 8 * sy)
         }
         path.reset()
         source.transform(m, path)
         length = PathMeasure(path, false).length
-        val base = w * 0.055f
-        pink.strokeWidth = base
-        whiteHalo.strokeWidth = base * 1.6f
-        inkHalo.strokeWidth = base * 1.9f
     }
 
     fun startDraw(reduceMotion: Boolean) {

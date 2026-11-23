@@ -1,82 +1,95 @@
 package com.nirva.app
 
 import android.Manifest
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.ComponentActivity
-import com.nirva.app.ui.Parchi
-import com.nirva.app.ui.button
-import com.nirva.app.ui.dp
-import com.nirva.app.ui.text
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.nirva.app.data.Prefs
+import com.nirva.app.ui.NirvaApp
+import com.nirva.app.ui.SystemActions
+import com.nirva.app.data.Cloud
+import com.nirva.app.voice.Voice
 
-/**
- * Spike home screen: switch on the two permissions, then open WhatsApp and tap the yellow dot.
- */
 class MainActivity : ComponentActivity() {
 
-    private lateinit var status: TextView
+    private lateinit var prefs: Prefs
+    private lateinit var voice: Voice
+    private var micGranted by mutableStateOf(false)
+    private var screenOn by mutableStateOf(false)
+
+    private val micRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        refresh()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val col = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(28), dp(20), dp(28))
+        enableEdgeToEdge()
+        prefs = Prefs(this)
+        voice = Voice(this, Cloud(this), prefs)
+        refresh()
+        val brand = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
+        val system = SystemActions(
+            // Only the microphone: every extra English system popup is a chance to quit.
+            requestMic = { micRequest.launch(arrayOf(Manifest.permission.RECORD_AUDIO)) },
+            openAccessibility = { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
+            openBatterySettings = { openBatterySettings() },
+            tryNow = { openWhatsAppOrHome() },
+        )
+        setContent {
+            NirvaApp(prefs, voice, micGranted, screenOn, brand, system)
         }
-        col.addView(text("nirva", 34f, Parchi.INK, bold = true))
-        col.addView(text("Test build: dot, screen reading, pink loop, mic", 18f, Parchi.PENCIL))
-        status = text("", 18f, Parchi.INK).apply { setPadding(0, dp(20), 0, dp(20)) }
-        col.addView(status)
-
-        fun addButton(label: String, primary: Boolean, action: () -> Unit) {
-            val b = button(label, primary, action)
-            col.addView(b, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(12)
-            })
-        }
-        addButton("1. Mic ki ijazat dein", primary = true) { requestPerms() }
-        addButton("2. Accessibility mein Nirva ON karein", primary = true) {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
-        addButton("3. WhatsApp kholein", primary = false) { openWhatsApp() }
-        col.addView(text("WhatsApp mein kisi chat ko kholiye, phir screen ke kinare peela dot dabaiye aur 2 second kuch boliye.", 16f, Parchi.PENCIL).apply {
-            setPadding(0, dp(20), 0, 0)
-        })
-
-        setContentView(ScrollView(this).apply { addView(col) })
     }
 
     override fun onResume() {
         super.onResume()
-        updateStatus()
+        refresh()
     }
 
-    private fun updateStatus() {
-        val a11yOn = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+    override fun onDestroy() {
+        voice.shutdown()
+        super.onDestroy()
+    }
+
+    private fun refresh() {
+        micGranted = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        screenOn = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
             ?.contains("$packageName/") == true
-        val micOk = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        status.text = buildString {
-            appendLine("Accessibility: ${if (a11yOn) "ON" else "OFF"}")
-            appendLine("Mic: ${if (micOk) "ijazat hai" else "ijazat nahi"}")
-            append("Phone: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
+    }
+
+    /** Each phone maker hides "keep running" in a different place; try the maker's page first. */
+    private fun openBatterySettings() {
+        val maker = Build.MANUFACTURER.lowercase()
+        val candidates = buildList {
+            if (maker in listOf("xiaomi", "redmi", "poco")) add(Intent().setComponent(ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")))
+            if (maker == "vivo") add(Intent().setComponent(ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity")))
+            if (maker in listOf("oppo", "realme", "oneplus")) add(Intent().setComponent(ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity")))
+            add(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+            add(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        }
+        for (intent in candidates) {
+            try {
+                startActivity(intent)
+                return
+            } catch (_: Exception) {
+                // not on this phone; try the next page
+            }
         }
     }
 
-    private fun requestPerms() {
-        val perms = mutableListOf(Manifest.permission.RECORD_AUDIO)
-        if (Build.VERSION.SDK_INT >= 33) perms += Manifest.permission.POST_NOTIFICATIONS
-        requestPermissions(perms.toTypedArray(), 1)
-    }
-
-    private fun openWhatsApp() {
-        val intent = packageManager.getLaunchIntentForPackage("com.whatsapp")
+    private fun openWhatsAppOrHome() {
+        val wa = packageManager.getLaunchIntentForPackage("com.whatsapp")
             ?: packageManager.getLaunchIntentForPackage("com.whatsapp.w4b")
-        if (intent != null) startActivity(intent) else Toast.makeText(this, "WhatsApp nahi mila", Toast.LENGTH_LONG).show()
+        startActivity(wa ?: Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
     }
 }
