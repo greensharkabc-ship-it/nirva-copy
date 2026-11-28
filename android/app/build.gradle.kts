@@ -30,6 +30,8 @@ android {
     buildTypes {
         debug {
             supabase("tzgfbyopqggipovotdlg", "sb_publishable_EShFW59cZgWIfcAhhe3Cfw_omZ3_JXS")
+            // Local: help requests go to server/dev-server.mjs (your own Sarvam + Bedrock keys) through `adb reverse tcp:8787 tcp:8787`.
+            buildConfigField("String", "NIRVA_SERVER", "\"http://127.0.0.1:8787\"")
         }
         release {
             isMinifyEnabled = false
@@ -63,4 +65,9 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // On-phone text recognition (bundled model: works offline, nothing is sent to Google). See help/ScreenOcr.kt.
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+
+    testImplementation("junit:junit:4.13.2")
 }

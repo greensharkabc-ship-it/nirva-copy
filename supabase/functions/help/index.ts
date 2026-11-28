@@ -102,6 +102,8 @@ Deno.serve(async (req) => {
       return json(200, { ok: true, model: planCfg.model, region: Deno.env.get("SB_REGION") ?? null });
     }
     if (req.method === "POST" && route === "stt") {
+      // Refuse oversized audio before reading it into memory or counting it.
+      if (Number(req.headers.get("content-length") ?? 0) > 1_000_000) return json(413, { error: "audio too long" });
       if (await overLimit(req, "stt")) return json(429, { error: "daily limit" });
       const wav = new Uint8Array(await req.arrayBuffer());
       if (wav.length > 1_000_000) return json(413, { error: "audio too long" });
@@ -154,7 +156,7 @@ Deno.serve(async (req) => {
           session_id: body.session,
           app_package: body.app ?? null,
           lang: body.lang ?? null,
-          transcript: body.transcript ?? null,
+          transcript: typeof body.transcript === "string" ? body.transcript.slice(0, 600) : null,
           step_type: r.type,
           step_no: r.step ?? null,
           total: r.total ?? null,
@@ -170,6 +172,8 @@ Deno.serve(async (req) => {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error(`${route}: ${msg}`);
-    return json(502, { error: msg });
+    // Bad input from the phone gets a short reason; Sarvam/Bedrock/database details stay in the function log.
+    if (e instanceof SyntaxError || e instanceof RangeError) return json(400, { error: "bad request" });
+    return json(502, { error: "upstream failed" });
   }
 });

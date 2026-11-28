@@ -4,6 +4,7 @@ import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.nirva.app.BuildConfig
 import com.nirva.app.data.Prefs
 import com.nirva.app.i18n.helpCopyFor
 import com.nirva.app.voice.Voice
@@ -17,6 +18,11 @@ import java.util.concurrent.Executors
  */
 interface HelpUi {
     fun readScreen(): Screen?
+    /**
+     * Blocking, called off the main thread: [screen] plus what on-phone text recognition reads where the
+     * screen tree is poor (numbers blacked out). Returns [screen] unchanged when not needed or not possible.
+     */
+    fun withOcr(screen: Screen): Screen = screen
     /** The dot shows that Nirva is listening (pink ring breathes). */
     fun listening(on: Boolean)
     /** One short line beside the dot ("Boliye…", "Ek second…"). Replaces any caption. */
@@ -110,7 +116,7 @@ class HelpFlow(
         scrollsInRow = 0
         val s = ui.readScreen()
         if (s == null || s.elements.isEmpty()) { tell(copy.unsupported); return }
-        if (s.sensitive) { stop(); return }
+        if (s.sensitive) { Log.i(TAG, "SENSITIVE screen: stop card, nothing sent"); stop(); return }
         screen = s
         Log.i(TAG, "SESSION app=${s.app} elements=${s.elements.size}")
         if (text != null) { onTranscript(id, text); return }
@@ -142,7 +148,7 @@ class HelpFlow(
     }
 
     private fun onTranscript(id: Int, text: String) {
-        Log.i(TAG, "HEARD \"$text\"")
+        if (BuildConfig.DEBUG) Log.i(TAG, "HEARD \"$text\"") // what the user said never goes to release logs
         if (text.isBlank()) { tell(copy.silent); return }
         transcript = if (pendingAsk && transcript.isNotBlank()) "$transcript. $text" else text
         pendingAsk = false
@@ -150,13 +156,16 @@ class HelpFlow(
     }
 
     private fun plan(id: Int) {
-        val s = screen ?: return
-        // Debug builds: the exact list the planner sees (adb logcat -s NirvaScreen)
-        if (debugDir != null) s.elements.forEach { e ->
-            Log.d("NirvaScreen", "${e.i}. ${e.cls} \"${listOfNotNull(e.text, e.desc).joinToString(" / ")}\"${if (e.clickable) " [tap]" else ""} at ${e.where}")
-        }
+        val tree = screen ?: return
         ui.bubble(copy.thinking)
         io.execute {
+            val s = runCatching { ui.withOcr(tree) }.getOrDefault(tree)
+            if (s.sensitive) { Log.i(TAG, "SENSITIVE text found by text recognition: stop card, nothing sent"); main.post { if (id == session) stop() }; return@execute }
+            main.post { if (id == session) screen = s }
+            // Debug builds: the exact list the planner sees (adb logcat -s NirvaScreen)
+            if (debugDir != null) s.elements.forEach { e ->
+                Log.d("NirvaScreen", "${e.i}. ${e.cls} \"${listOfNotNull(e.text, e.desc).joinToString(" / ")}\"${if (e.clickable) " [tap]" else ""} at ${e.where}")
+            }
             val r = runCatching { api.planStep(sessionId, transcript, lang, s, history) }
             main.post {
                 if (id != session) return@post
@@ -166,22 +175,26 @@ class HelpFlow(
     }
 
     private fun handle(id: Int, step: Step) {
-        Log.i(TAG, "STEP type=${step.type} target=${step.target} ${step.step}/${step.total} say=\"${step.say}\"")
+        if (BuildConfig.DEBUG) Log.i(TAG, "STEP type=${step.type} target=${step.target} ${step.step}/${step.total} say=\"${step.say}\"")
+        else Log.i(TAG, "STEP type=${step.type} ${step.step}/${step.total}")
         val label = copy.step(step.step, step.total)
         when (step.type) {
             "guide" -> {
                 scrollsInRow = 0
                 val el = screen?.elements?.firstOrNull { it.i == step.target && it.clickable }
                 if (el == null) { tell(copy.unsupported); return }
+                // Screen text can carry a scammer's instructions: never point at money or remote-control buttons.
+                if (Privacy.isDangerous(el.text) || Privacy.isDangerous(el.desc)) { Log.w(TAG, "REFUSED dangerous target"); stop(); return }
                 target = el
-                Log.i(TAG, "POINT ${el.bounds.centerX()},${el.bounds.centerY()} \"${el.text ?: el.desc ?: el.cls}\"")
+                Log.i(TAG, "POINT ${el.bounds.centerX()},${el.bounds.centerY()}" + if (BuildConfig.DEBUG) " \"${el.text ?: el.desc ?: el.cls}\"" else "")
                 lastSay = step.say
                 ui.pointAt(el.bounds)
                 ui.caption(step.say, label)
                 say(step.say)
             }
             "scroll" -> {
-                if (scrollsInRow >= 2) { scrollsInRow = 0; tell(copy.notFound); return }
+                // Long alphabetical lists (all apps, contacts) need several slides; "end of list" still stops sooner.
+                if (scrollsInRow >= 5) { scrollsInRow = 0; tell(copy.notFound); return }
                 scrollsInRow++
                 labelsBeforeScroll = labels(screen)
                 scrollWait = true
@@ -236,11 +249,12 @@ class HelpFlow(
         voice.stop()
         ui.clearPointer()
         ui.bubble(copy.goodTap)
-        if (history.size >= 8) { tell(copy.done); return }
+        // Safety cap only: a long Settings path (open a filter, then slide an A-Z app list) takes about 10 steps.
+        if (history.size >= 15) { tell(copy.done); return }
         main.postDelayed({
             if (id != session) return@postDelayed
             val s = ui.readScreen() ?: return@postDelayed
-            if (s.sensitive) { stop(); return@postDelayed }
+            if (s.sensitive) { Log.i(TAG, "SENSITIVE screen: stop card, nothing sent"); stop(); return@postDelayed }
             screen = s
             plan(id)
         }, settleMs)

@@ -32,6 +32,7 @@ import com.nirva.app.help.HelpFlow
 import com.nirva.app.help.HelpUi
 import com.nirva.app.help.NirvaApi
 import com.nirva.app.help.Screen
+import com.nirva.app.help.ScreenOcr
 import com.nirva.app.help.ScreenReader
 import com.nirva.app.i18n.helpCopyFor
 import com.nirva.app.overlay.CaptionView
@@ -76,6 +77,8 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
     private var chit: ChitView? = null
     private var loop: View? = null
     private var tag: View? = null
+    /** On-phone text recognition (a ScreenOcr on Android 11+; typed Any so older phones never load the class). */
+    private var ocr: Any? = null
 
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == "dotOn" || key == "dotSize") main.post { refreshDot() }
@@ -99,9 +102,11 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
         Thread { runCatching { cloud.registerDevice(prefs) }.onFailure { Log.w(TAG, "device not saved: ${it.message}") } }.start()
         prefs.raw.registerOnSharedPreferenceChangeListener(prefsListener)
         if (BuildConfig.DEBUG) {
-            // Exported so `adb shell am broadcast` can reach it; debug builds only.
-            ContextCompat.registerReceiver(this, debugReceiver, IntentFilter(DEBUG_ASK), ContextCompat.RECEIVER_EXPORTED)
+            // Exported so `adb shell am broadcast` can reach it; debug builds only. The sender must hold DUMP,
+            // which adb's shell has and ordinary apps can't get: no other app on the phone can drive Nirva.
+            ContextCompat.registerReceiver(this, debugReceiver, IntentFilter(DEBUG_ASK), android.Manifest.permission.DUMP, null, ContextCompat.RECEIVER_EXPORTED)
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ocr = ScreenOcr(this)
         Log.i(TAG, "SERVICE_CONNECTED device=${Build.MANUFACTURER} ${Build.MODEL} android=${Build.VERSION.RELEASE} server=${BuildConfig.NIRVA_SERVER}")
         refreshDot()
     }
@@ -114,6 +119,7 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
         main.removeCallbacksAndMessages(null)
         if (::flow.isInitialized) flow.cancel()
         if (::voice.isInitialized) voice.shutdown()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) (ocr as? ScreenOcr)?.close()
         removeAll()
         dot?.let { safeRemove(it) }
         super.onDestroy()
@@ -131,7 +137,13 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
         when (event.eventType) {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
                 updateDotVisibility()
-                if (event.packageName != packageName) watchTarget()
+                if (event.packageName != packageName) {
+                    // A spot found by text recognition isn't in the tree: a new screen is the sign it was tapped.
+                    if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && flow.target?.fromOcr == true) {
+                        Log.i(TAG, "SCREEN_MOVED new window after text-recognition target")
+                        flow.onScreenMoved()
+                    } else watchTarget()
+                }
             }
             AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> if (event.packageName != packageName) watchTarget()
             AccessibilityEvent.TYPE_VIEW_CLICKED -> onClick(event)
@@ -147,6 +159,7 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
 
     private val checkTarget = Runnable {
         val t = flow.target ?: return@Runnable
+        if (t.fromOcr) return@Runnable // not in the tree, so "gone from the tree" means nothing
         val s = ScreenReader.read(this) ?: return@Runnable
         val stillThere = s.elements.any { it.bounds == t.bounds && it.text == t.text && it.desc == t.desc }
         if (!stillThere) {
@@ -171,7 +184,9 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
         val area = { b: Rect -> (b.width() * b.height()).coerceAtLeast(1) }
         val sameId = t.viewId != null && src.viewIdResourceName == t.viewId
         val sameSpot = Rect.intersects(t.bounds, r) && abs(area(r) - area(t.bounds)) < area(t.bounds)
-        val hit = sameId || sameSpot
+        // Text-recognition spots sit inside one big unlabelled view (a web page, a game): a tap on that view at the spot counts.
+        val onOcrSpot = t.fromOcr && r.contains(t.bounds.centerX(), t.bounds.centerY())
+        val hit = sameId || sameSpot || onOcrSpot
         Log.i(TAG, "CLICK id=${src.viewIdResourceName} bounds=$r hit=$hit")
         if (hit) flow.onTargetTapped() else flow.onWrongTap()
     }
@@ -179,6 +194,25 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
     // ---------- HelpUi ----------
 
     override fun readScreen(): Screen? = ScreenReader.read(this)
+
+    override fun withOcr(screen: Screen): Screen {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ScreenReader.needsOcr(screen)) return screen
+        val reader = ocr as? ScreenOcr ?: return screen
+        val lines = reader.read() ?: return screen
+        // Nirva's own dot, bubble and words are in the screenshot too; leave them out.
+        val own = java.util.concurrent.CountDownLatch(1)
+        var ignore = emptyList<Rect>()
+        main.post { ignore = overlayRects(); own.countDown() }
+        own.await(1, java.util.concurrent.TimeUnit.SECONDS)
+        val out = ScreenReader.withOcr(screen, lines, ignore)
+        Log.i(TAG, "OCR ${lines.size} lines -> ${out.elements.count { it.fromOcr }} new spots, sensitive=${out.sensitive}")
+        return out
+    }
+
+    private fun overlayRects(): List<Rect> = listOfNotNull(dot, bubbleView, captionView, chit, loop, tag).filter { it.isAttachedToWindow }.map { v ->
+        val xy = IntArray(2).also { v.getLocationOnScreen(it) }
+        Rect(xy[0], xy[1], xy[0] + v.width, xy[1] + v.height)
+    }
 
     override fun listening(on: Boolean) {
         if (on) untuck()
