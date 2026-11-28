@@ -32,10 +32,13 @@ android {
             supabase("tzgfbyopqggipovotdlg", "sb_publishable_EShFW59cZgWIfcAhhe3Cfw_omZ3_JXS")
             // Local: help requests go to server/dev-server.mjs (your own Sarvam + Bedrock keys) through `adb reverse tcp:8787 tcp:8787`.
             buildConfigField("String", "NIRVA_SERVER", "\"http://127.0.0.1:8787\"")
+            // Local server: no Supabase sign-in or device row (the phone talks only to your laptop).
+            buildConfigField("boolean", "LOCAL_SERVER", "true")
         }
         release {
             isMinifyEnabled = false
             supabase("kycufmbbkyhlluuxofkl", "sb_publishable_oWi-BHKre18Ebz3QWe5VkQ_rShz-SNz")
+            buildConfigField("boolean", "LOCAL_SERVER", "false")
         }
     }
 

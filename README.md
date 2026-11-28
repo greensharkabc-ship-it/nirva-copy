@@ -10,6 +10,20 @@ A free Android helper for older people in India. A small yellow dot floats over 
 | `design/`, `DESIGN.md` | The "Parchi" design system and screen designs. |
 | `PRD.md` | Product requirements. |
 
+## Run it on your own phone (USB, your own keys)
+
+The debug build talks only to `server/dev-server.mjs` on your laptop, over the USB cable. It doesn't sign in to Supabase. Keys stay in `server/.env` (`SARVAM_API_KEY`, `AWS_BEARER_TOKEN_BEDROCK`).
+
+1. Phone: Settings > About phone > tap "Build number" 7 times, then Developer options > turn on **USB debugging**. Plug into the laptop and tap **Allow**.
+2. Build once: `cd android; .\gradlew.bat assembleDebug` (needs JDK 17 and the Android SDK).
+3. Install and start: `powershell -ExecutionPolicy Bypass -File server\phone.ps1 -Install`. Later, leave out `-Install`. Keep that window open.
+4. On the phone, open Nirva and follow its setup screens (allow the microphone, then Settings > Accessibility > Nirva > on). Some phones (Android 13+) need App info > ⋮ > "Allow restricted settings" first, because the app was not installed from Play.
+5. Tap the yellow dot and speak.
+
+- **Works only while plugged in:** unplugging, or closing the script window, stops help (Nirva says it's offline). Run the script again after plugging back in.
+- **Text recognition:** reading pixels needs Android 11+.
+- **Old phones:** Android 9 or newer is required.
+
 ## Environments
 
 | | Dev | Prod |

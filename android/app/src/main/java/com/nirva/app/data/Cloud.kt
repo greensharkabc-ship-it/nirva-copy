@@ -28,7 +28,7 @@ class Cloud(context: Context) {
     private val lock = Any()
 
     /** Headers for Nirva's help function and database. */
-    fun headers(forceRefresh: Boolean = false): Map<String, String> = mapOf(
+    fun headers(forceRefresh: Boolean = false): Map<String, String> = if (BuildConfig.LOCAL_SERVER) emptyMap() else mapOf(
         "apikey" to BuildConfig.SUPABASE_KEY,
         "Authorization" to "Bearer ${token(forceRefresh)}",
         "x-region" to "ap-south-1", // run the function in Mumbai, next to the database and the AI
@@ -71,6 +71,7 @@ class Cloud(context: Context) {
 
     /** Save this phone's settings and model, so the pilot can see who uses what. */
     fun registerDevice(prefs: Prefs) {
+        if (BuildConfig.LOCAL_SERVER) return
         val h = headers()
         val id = store.getString("userId", null) ?: return
         val row = JSONObject()
