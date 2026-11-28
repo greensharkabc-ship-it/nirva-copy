@@ -29,6 +29,8 @@ android {
 
     buildTypes {
         debug {
+            // Own app id, so it installs next to any other Nirva build on the same phone.
+            applicationIdSuffix = ".usb"
             supabase("tzgfbyopqggipovotdlg", "sb_publishable_EShFW59cZgWIfcAhhe3Cfw_omZ3_JXS")
             // Local: help requests go to server/dev-server.mjs (your own Sarvam + Bedrock keys) through `adb reverse tcp:8787 tcp:8787`.
             buildConfigField("String", "NIRVA_SERVER", "\"http://127.0.0.1:8787\"")

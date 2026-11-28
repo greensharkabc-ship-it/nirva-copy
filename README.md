@@ -17,7 +17,8 @@ The debug build talks only to `server/dev-server.mjs` on your laptop, over the U
 1. Phone: Settings > About phone > tap "Build number" 7 times, then Developer options > turn on **USB debugging**. Plug into the laptop and tap **Allow**.
 2. Build once: `cd android; .\gradlew.bat assembleDebug` (needs JDK 17 and the Android SDK).
 3. Install and start: `powershell -ExecutionPolicy Bypass -File server\phone.ps1 -Install`. Later, leave out `-Install`. Keep that window open.
-4. On the phone, open Nirva and follow its setup screens (allow the microphone, then Settings > Accessibility > Nirva > on). Some phones (Android 13+) need App info > ⋮ > "Allow restricted settings" first, because the app was not installed from Play.
+   realme/OPPO/OnePlus: also turn on Developer options > **Install via USB**, or the install fails with `INSTALL_FAILED_VERIFICATION_FAILURE`.
+4. On the phone, open **Nirva USB** (its own app id, `com.nirva.app.usb`, so it sits next to any other Nirva build) and follow its setup screens (allow the microphone, then Settings > Accessibility > Nirva > on). Some phones (Android 13+) need App info > ⋮ > "Allow restricted settings" first, because the app was not installed from Play.
 5. Tap the yellow dot and speak.
 
 - **Works only while plugged in:** unplugging, or closing the script window, stops help (Nirva says it's offline). Run the script again after plugging back in.
