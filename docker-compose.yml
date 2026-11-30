@@ -1,0 +1,11 @@
+services:
+  nirva:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${NIRVA_PORT:-4173}:80"
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
