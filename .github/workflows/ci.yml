@@ -1,11 +1,12 @@
 name: CI
 
-# Every pull request and every push to main: the app builds, lint passes, the Supabase function type-checks.
-# The debug APK (points at nirva-dev) is kept for 14 days so it can be installed on a test phone.
+# Every pull request and pushes to main or the Nirva development branch:
+# the app builds, lint passes, and the Supabase function type-checks.
+# The debug APK is kept for 14 days so it can be installed on a test phone.
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "local/own-keys-dev-server"]
 
 concurrency:
   group: ci-${{ github.ref }}
