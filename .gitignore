@@ -1,5 +1,8 @@
 # Secrets
 .env
+*.jks
+*.keystore
+keystore.properties
 
 # Node
 node_modules/

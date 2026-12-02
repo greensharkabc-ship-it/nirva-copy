@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -27,6 +29,19 @@ android {
         buildConfigField("String", "NIRVA_SERVER", "\"$url/functions/v1/help\"")
     }
 
+    // Release signing: android/keystore.properties + android/nirva-release.jks (both git-ignored; back them up,
+    // a lost key means the installed app can never be updated, only uninstalled and installed again).
+    val keyProps = Properties()
+    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { keyProps.load(it) }
+    signingConfigs {
+        if (keyProps.isNotEmpty()) create("release") {
+            storeFile = file(keyProps.getProperty("storeFile"))
+            storePassword = keyProps.getProperty("storePassword")
+            keyAlias = keyProps.getProperty("keyAlias")
+            keyPassword = keyProps.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         debug {
             // Own app id, so it installs next to any other Nirva build on the same phone.
@@ -39,7 +54,13 @@ android {
         }
         release {
             isMinifyEnabled = false
-            supabase("kycufmbbkyhlluuxofkl", "sb_publishable_oWi-BHKre18Ebz3QWe5VkQ_rShz-SNz")
+            // Your own project: "nirva" (lowmmotaetjdpjilnqdr, Mumbai). Sarvam and Bedrock keys are its secrets.
+            supabase("lowmmotaetjdpjilnqdr", "sb_publishable_98NsDazGroNG3VmmS4yWZQ_EfvaW6zN")
+            // Own app id, so it installs next to the older Nirva build already on the phone.
+            applicationIdSuffix = ".cloud"
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+            // Phones only (ARM): drops the emulator copies of the text-recognition library.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             buildConfigField("boolean", "LOCAL_SERVER", "false")
         }
     }
