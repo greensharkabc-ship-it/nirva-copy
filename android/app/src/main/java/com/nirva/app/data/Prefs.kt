@@ -66,6 +66,22 @@ class Prefs(context: Context) {
         get() = raw.getFloat("dotY", 0.45f)
         set(v) = raw.edit().putFloat("dotY", v).apply()
 
+    /**
+     * Which privacy notice the user agreed to (0 = none). Nothing is read or sent until they agree;
+     * raise [CONSENT_VERSION] when what Nirva collects changes, so everyone is asked again.
+     */
+    var consentVersion: Int
+        get() = raw.getInt("consent", 0)
+        set(v) = raw.edit().putInt("consent", v).apply()
+
+    val consented get() = consentVersion >= CONSENT_VERSION
+
+    companion object {
+        const val CONSENT_VERSION = 1
+        const val PRIVACY_URL = "https://greensharkabc-ship-it.github.io/nirva-privacy/"
+        const val CONTACT_EMAIL = "aastha.fy.76@gmail.com"
+    }
+
     /** Last setup screen reached, so a user sent to phone Settings (and an app restart) resumes there. */
     var setupStep: String?
         get() = raw.getString("setupStep", null)

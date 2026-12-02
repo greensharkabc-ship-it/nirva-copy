@@ -81,7 +81,7 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
     private var ocr: Any? = null
 
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == "dotOn" || key == "dotSize") main.post { refreshDot() }
+        if (key == "dotOn" || key == "dotSize" || key == "consent") main.post { refreshDot() }
         if (key == "lang" || key == "speechSpeed") main.post { warmVoice() }
     }
 
@@ -99,7 +99,6 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
         voice = Voice(this, cloud, prefs)
         flow = HelpFlow(this, NirvaApi(cloud), voice, prefs, debugDir = if (BuildConfig.DEBUG) cacheDir else null)
         warmVoice()
-        Thread { runCatching { cloud.registerDevice(prefs) }.onFailure { Log.w(TAG, "device not saved: ${it.message}") } }.start()
         prefs.raw.registerOnSharedPreferenceChangeListener(prefsListener)
         if (BuildConfig.DEBUG) {
             // Exported so `adb shell am broadcast` can reach it; debug builds only. The sender must hold DUMP,
@@ -370,7 +369,8 @@ class NirvaAccessibilityService : AccessibilityService(), HelpUi {
         dot?.let { safeRemove(it) }
         dot = null
         dotParams = null
-        if (prefs.dotOn) showDot() else { flow.cancel(); removeAll() }
+        // No dot (so nothing is read or sent) until the user has agreed to the privacy notice in the app.
+        if (prefs.dotOn && prefs.consented) showDot() else { flow.cancel(); removeAll() }
     }
 
     /** The dot never covers Nirva's own screens; it is for other apps. */

@@ -144,6 +144,42 @@ fun LanguageScreen(selected: Lang, onSelect: (Lang) -> Unit, onListen: (Lang) ->
     )
 }
 
+// ---------- 02b Privacy notice and consent (before any permission is asked) ----------
+
+@Composable
+fun ConsentScreen(copy: Copy, notice: String?, onPolicy: () -> Unit, onAgree: () -> Unit, onDecline: () -> Unit) {
+    val type = LocalNirvaType.current
+    SetupFrame(
+        content = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(NirvaIcons.Lock, contentDescription = null, tint = NirvaColors.Ink, modifier = Modifier.size(26.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(copy.consentTitle, style = type.title)
+            }
+            Spacer(Modifier.height(12.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                copy.consentPoints.forEach { p ->
+                    Row {
+                        Text("•", style = type.body.copy(fontWeight = FontWeight.Bold))
+                        Spacer(Modifier.width(8.dp))
+                        Text(p, style = type.body)
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            QuietButton(copy.consentPolicy, onPolicy)
+            if (notice != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(notice, style = type.label.copy(color = NirvaColors.Ink, fontWeight = FontWeight.Bold))
+            }
+        },
+        actions = {
+            PrimaryButton(copy.consentAgree, onAgree)
+            SecondaryButton(copy.consentDecline, onDecline)
+        },
+    )
+}
+
 // ---------- 03 Permissions (2: microphone + accessibility; the dot is an accessibility overlay) ----------
 
 @Composable

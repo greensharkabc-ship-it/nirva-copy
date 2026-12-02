@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Nirva</string>
-    <string name="a11y_description">Nirva aapki screen tabhi padhta hai jab aap peela dot dabate hain, taaki sahi button dikha sake. Paise, OTP aur password kabhi nahi.</string>
+    <string name="a11y_description">Nirva shows a yellow dot over your apps. When you tap it and ask a question, Nirva reads the text on the screen (numbers hidden), sends it with your question to its servers to work out the next step, and points at the right button. It never taps, types or changes anything for you, and never reads password, OTP or payment screens. / Nirva aapki screen tabhi padhta hai jab aap peela dot dabate hain, taaki sahi button dikha sake. Nirva khud kuch nahi dabata. Paise, OTP aur password kabhi nahi.</string>
 </resources>

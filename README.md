@@ -25,13 +25,15 @@ The debug build talks only to `server/dev-server.mjs` on your laptop, over the U
 - **Text recognition:** reading pixels needs Android 11+.
 - **Old phones:** Android 9 or newer is required.
 
-## Environments
+## Environments (this copy)
 
-| | Dev | Prod |
+| | Local | Prod |
 |---|---|---|
-| Supabase project | `nirva-dev` (`tzgfbyopqggipovotdlg`, Mumbai) | `nirva-mumbai` (`kycufmbbkyhlluuxofkl`, Mumbai) |
-| Android build | `debug` | `release` |
-| Used by | the team, emulators, test phones | real users, through Google Play |
+| Server | `server/dev-server.mjs` on your laptop, over USB | Supabase project `nirva` (`lowmmotaetjdpjilnqdr`, Mumbai) |
+| Android build | `debug` (`com.nirva.app.usb`, "Nirva USB") | `release` (`com.nirva.app.cloud`, "Nirva"), signed with `android/nirva-release.jks` |
+| Used by | testing prompts with your own keys | real users, through Google Play (see [PLAY_STORE.md](PLAY_STORE.md)) |
+
+Privacy (v1, 2 Dec 2026): the app shows a consent screen before any permission and sends nothing until the user agrees. The server stores only per-phone daily counts (30 days) and an anonymous ID (deleted after 90 days unused, or at once with Settings > "Delete my data"). Policy: https://greensharkabc-ship-it.github.io/nirva-privacy/ (source in `policy/`, published from the public `nirva-privacy` repo). If what the app collects changes, update the policy and raise `Prefs.CONSENT_VERSION`.
 
 ## How changes ship
 

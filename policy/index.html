@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nirva Privacy Policy</title>
+<meta name="description" content="How the Nirva Android app handles your voice, screen text and data.">
+<style>
+:root{--bg:#fbf8f1;--ink:#1d1c19;--muted:#5d5a52;--rule:#e3ddcf;--accent:#f4c430;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#151412;--ink:#f2efe6;--muted:#b3aea2;--rule:#34312b;--card:#1d1b18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 4px}
+h2{font-size:21px;margin:34px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+p,li{margin:6px 0}
+ul{padding-left:22px}
+.meta{color:var(--muted);font-size:15px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:-1px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:8px 6px}
+th{font-weight:650}
+.wrap{overflow-x:auto}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><span class="dot"></span>Nirva</p>
+<h1>Privacy Policy</h1>
+<p class="meta">Effective 2 December 2026 · Version 1</p>
+
+<div class="card" lang="hi">
+<strong>हिंदी में सार:</strong> Nirva सिर्फ़ तब काम करता है जब आप पीला डॉट दबाते हैं। तब आपकी आवाज़ Sarvam AI (भारत) को लिखने के लिए, और स्क्रीन का लिखा (नंबर फ़ोन पर ही छिपाकर) Amazon Web Services (मुंबई) को अगला कदम बताने के लिए भेजा जाता है। आपकी बात या स्क्रीन सेव नहीं होती; सिर्फ़ रोज़ की गिनती 30 दिन रहती है। पासवर्ड, OTP और पैसे वाली स्क्रीन कभी नहीं भेजी जाती। Nirva की सेटिंग में "मेरा डेटा मिटाएँ" से सब मिटा सकते हैं। सवाल या शिकायत: <a href="mailto:aastha.fy.76@gmail.com">aastha.fy.76@gmail.com</a>
+</div>
+
+<h2>1. Who we are</h2>
+<p>Nirva is an Android app that guides people, especially older adults, through their phone by voice. It is published by <strong>Aastha</strong>, an individual developer in India ("we"). For anything about this policy or your data, write to <a href="mailto:aastha.fy.76@gmail.com">aastha.fy.76@gmail.com</a>. This address is also our grievance contact under India's Digital Personal Data Protection Act, 2023.</p>
+
+<h2>2. What Nirva does</h2>
+<p>Nirva shows a small yellow dot over your apps. When you tap it and ask a question, Nirva reads what is on the screen, works out the next step, says it aloud and points at the right button. Nirva never taps, types or changes anything for you. Nothing is read or sent unless you tap the dot.</p>
+
+<h2>3. What is used, and where it goes</h2>
+<div class="wrap"><table>
+<tr><th>Data</th><th>When</th><th>Sent to</th><th>Kept by Nirva</th></tr>
+<tr><td>Your voice recording (your question)</td><td>Only after you tap the dot</td><td>Sarvam AI (India), to turn speech into text</td><td>Not kept</td></tr>
+<tr><td>Text of your question, the language you chose, and Nirva's earlier steps in the same request</td><td>Each step</td><td>Amazon Web Services Bedrock (Mumbai region), to choose the next step</td><td>Not kept</td></tr>
+<tr><td>Text and button labels on the screen, with every number blacked out on your phone, and the name of the app you are in</td><td>Each step</td><td>Amazon Web Services Bedrock (Mumbai region)</td><td>Not kept</td></tr>
+<tr><td>Nirva's spoken reply (text)</td><td>Each step</td><td>Sarvam AI (India), to make the voice</td><td>Not kept (the audio of fixed lines may be saved on your phone so it plays faster)</td></tr>
+<tr><td>A random account ID made for your phone (no name, email or phone number)</td><td>When you agree in the app</td><td>Supabase (Mumbai region), our server</td><td>Until you delete it, or 90 days after last use</td></tr>
+<tr><td>How many times your phone used Nirva each day</td><td>Each request</td><td>Supabase (Mumbai region)</td><td>30 days, to stop misuse and control costs</td></tr>
+</table></div>
+<p>We do <strong>not</strong> collect your name, phone number, contacts, location, photos, passwords, OTPs or payment details, and we do not sell or share data for advertising. Nirva has no ads.</p>
+
+<h2>4. Screens Nirva never sends</h2>
+<ul>
+<li>Screens with a password field, or that ask for an OTP, PIN, CVV or card number: Nirva stops and shows a warning instead.</li>
+<li>Payment, UPI and banking apps: Nirva does not read them at all.</li>
+<li>Long message text (for example chats) is replaced with "&lt;message&gt;", and numbers are replaced with "#", before anything leaves your phone.</li>
+</ul>
+
+<h2>5. Text recognition on your phone</h2>
+<p>When an app's screen has little readable text (for example a web page drawn as a picture), Nirva may take a screenshot and read its text <strong>on your phone</strong> using Google ML Kit. The screenshot never leaves your phone and is deleted right after reading; only the masked text (numbers removed) can be sent as described above. ML Kit may send Google anonymous information about how the feature performs (for example device type and timing), as described in <a href="https://developers.google.com/ml-kit/terms">Google's ML Kit terms</a>.</p>
+
+<h2>6. Android Accessibility</h2>
+<p>Nirva uses Android's Accessibility service to read the screen when you tap the dot, to show the dot and pointer over other apps, and to notice when you tap the button it pointed at. It does not use Accessibility to perform actions, collect data in the background, or for advertising.</p>
+
+<h2>7. Why we use it (purpose and consent)</h2>
+<p>We use this data only to answer your question and guide you, and the daily count only to prevent abuse and control costs. We rely on your consent, which you give on the "Before you start" screen in the app. You can withdraw it at any time (see below). Without it, Nirva cannot work.</p>
+
+<h2>8. Service providers</h2>
+<ul>
+<li><a href="https://www.sarvam.ai/privacy-policy">Sarvam AI</a> (India): speech to text and text to speech.</li>
+<li><a href="https://aws.amazon.com/privacy/">Amazon Web Services</a> (Bedrock, Mumbai region): working out the next step. AWS states that Bedrock does not use your inputs to train models.</li>
+<li><a href="https://supabase.com/privacy">Supabase</a> (Mumbai region): our server, the random account ID and daily counts.</li>
+</ul>
+<p>They process data only to provide these services to us. All processing happens in India.</p>
+
+<h2>9. Your rights</h2>
+<ul>
+<li><strong>Delete your data:</strong> open Nirva, go to Settings and tap "Delete my data". This removes your account ID and counts from our server immediately and switches Nirva off. See also <a href="delete.html">how to delete your data</a>.</li>
+<li><strong>Withdraw consent:</strong> delete your data as above, or turn Nirva off in Android Settings &gt; Accessibility, or uninstall the app.</li>
+<li><strong>Access, correction, or a question:</strong> email us. Because Nirva stores no name or contact details, we may need you to use the in-app option to identify your phone's data.</li>
+<li><strong>Complaints:</strong> email <a href="mailto:aastha.fy.76@gmail.com">aastha.fy.76@gmail.com</a>. We reply as soon as possible and within 30 days. If you are not satisfied, you may complain to the Data Protection Board of India.</li>
+</ul>
+
+<h2>10. Children</h2>
+<p>Nirva is meant for adults. It is not directed at children under 18, and we do not knowingly process children's data.</p>
+
+<h2>11. Security</h2>
+<p>All data travels over encrypted connections (HTTPS). Service keys are kept only on our server, never in the app. Each phone can only reach its own records. No system is perfectly secure, but we limit what we keep so there is little to lose.</p>
+
+<h2>12. Changes</h2>
+<p>If we change what Nirva collects, we will update this page and ask for your consent again in the app before the change applies to you.</p>
+</main>
+</body>
+</html>

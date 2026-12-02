@@ -43,7 +43,6 @@ import com.nirva.app.ui.components.NirvaIcons
 import com.nirva.app.ui.components.PrimaryButton
 import com.nirva.app.ui.components.SecondaryButton
 import com.nirva.app.ui.components.Segmented
-import com.nirva.app.ui.components.YesNoToggle
 import com.nirva.app.ui.theme.LocalNirvaType
 import com.nirva.app.ui.theme.NirvaColors
 
@@ -52,7 +51,6 @@ data class SettingsState(
     val speed: SpeechSpeed,
     val textSize: TextSize,
     val dotSize: DotSize,
-    val askBefore: Boolean,
     val dotOn: Boolean,
     val screenOn: Boolean,
 )
@@ -69,16 +67,20 @@ private fun langName(l: Lang) = when (l) {
 fun SettingsScreen(
     copy: Copy,
     state: SettingsState,
+    notice: String?,
     onLanguage: () -> Unit,
     onSpeed: (SpeechSpeed) -> Unit,
     onTextSize: (TextSize) -> Unit,
     onDotSize: (DotSize) -> Unit,
-    onAskBefore: (Boolean) -> Unit,
     onDotOn: (Boolean) -> Unit,
     onFixScreen: () -> Unit,
+    onPolicy: () -> Unit,
+    onContact: () -> Unit,
+    onDelete: () -> Unit,
 ) {
     val type = LocalNirvaType.current
     var confirmOff by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize().background(NirvaColors.Paper)) {
         Column(
@@ -135,18 +137,45 @@ fun SettingsScreen(
             SettingBlock(copy.dotSize) {
                 Segmented(listOf(copy.small, copy.large), state.dotSize.ordinal, { onDotSize(DotSize.entries[it]) })
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            ) {
-                Text(copy.askBefore, style = type.title, modifier = Modifier.weight(1f))
-                Spacer(Modifier.width(8.dp))
-                YesNoToggle(state.askBefore, copy.yes, copy.no, onAskBefore)
-            }
-            HorizontalDivider(color = NirvaColors.Rule)
             Box(Modifier.padding(16.dp)) {
                 if (state.dotOn) SecondaryButton(copy.dotOff, { confirmOff = true })
                 else PrimaryButton(copy.dotOn, { onDotOn(true) })
+            }
+            HorizontalDivider(color = NirvaColors.Rule)
+            LinkRow(copy.privacyPolicy, onPolicy)
+            LinkRow(copy.contact, onContact)
+            Column(Modifier.padding(16.dp)) {
+                if (notice != null) {
+                    Text(notice, style = type.label.copy(color = NirvaColors.Ink, fontWeight = FontWeight.Bold))
+                    Spacer(Modifier.height(10.dp))
+                }
+                SecondaryButton(copy.deleteData, { confirmDelete = true })
+            }
+        }
+
+        if (confirmDelete) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(NirvaColors.Ink.copy(alpha = 0.5f))
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { confirmDelete = false }
+            )
+            Chit(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .systemBarsPadding()
+                    .padding(10.dp)
+                    .fillMaxWidth(),
+                behind = Color(0xFF8F8B86),
+            ) {
+                Text(copy.deleteTitle, style = type.instruction)
+                Spacer(Modifier.height(10.dp))
+                Text(copy.deleteBody, style = type.body)
+                Spacer(Modifier.height(18.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PrimaryButton(copy.deleteYes, { confirmDelete = false; onDelete() })
+                    SecondaryButton(copy.dotOffNo, { confirmDelete = false })
+                }
             }
         }
 
@@ -177,6 +206,22 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+@Composable
+private fun LinkRow(title: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Text(title, style = LocalNirvaType.current.title, modifier = Modifier.weight(1f))
+        Icon(NirvaIcons.Next, contentDescription = null, tint = NirvaColors.Ink, modifier = Modifier.size(22.dp))
+    }
+    HorizontalDivider(color = NirvaColors.Rule)
 }
 
 @Composable

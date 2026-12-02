@@ -1,14 +1,12 @@
 package com.nirva.app.data
 
 import android.content.Context
-import android.os.Build
 import android.util.Log
 import com.nirva.app.BuildConfig
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import java.time.Instant
 
 /**
  * Nirva's Supabase connection (Mumbai). Each phone signs in anonymously once, with no login screen;
@@ -69,24 +67,16 @@ class Cloud(context: Context) {
         return access
     }
 
-    /** Save this phone's settings and model, so the pilot can see who uses what. */
-    fun registerDevice(prefs: Prefs) {
-        if (BuildConfig.LOCAL_SERVER) return
-        val h = headers()
-        val id = store.getString("userId", null) ?: return
-        val row = JSONObject()
-            .put("id", id)
-            .put("last_seen", Instant.now().toString())
-            .put("phone_model", "${Build.MANUFACTURER} ${Build.MODEL}")
-            .put("android_version", Build.VERSION.RELEASE)
-            .put("app_version", BuildConfig.VERSION_NAME)
-            .put("lang", prefs.lang.code)
-            .put("text_size", prefs.textSize.scale.toDouble())
-            .put("speech_speed", prefs.speechSpeed.name.lowercase())
-            .put("dot_size", prefs.dotSize.dp)
-        call("POST", "${BuildConfig.SUPABASE_URL}/rest/v1/devices", row.toString().toByteArray(),
-            h + mapOf("Content-Type" to "application/json", "Prefer" to "resolution=merge-duplicates,return=minimal"))
-        Log.i(TAG, "device saved")
+    /**
+     * "Delete my data": removes this phone's anonymous account on the server (its daily counts go with it),
+     * then forgets the login here. Throws when offline, so the user can be told to try again.
+     */
+    fun deleteMe() {
+        if (!BuildConfig.LOCAL_SERVER && store.contains("refresh")) {
+            call("POST", "${BuildConfig.NIRVA_SERVER}/delete-me", ByteArray(0), headers() + ("Content-Type" to "application/json"))
+        }
+        store.edit().clear().commit()
+        Log.i(TAG, "account deleted")
     }
 }
 

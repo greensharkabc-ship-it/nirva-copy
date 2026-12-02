@@ -14,6 +14,7 @@ import com.nirva.app.i18n.Intro
 import com.nirva.app.i18n.copyFor
 import com.nirva.app.ui.settings.SettingsScreen
 import com.nirva.app.ui.settings.SettingsState
+import com.nirva.app.ui.setup.ConsentScreen
 import com.nirva.app.ui.setup.KeepOnScreen
 import com.nirva.app.ui.setup.LanguageScreen
 import com.nirva.app.ui.setup.PermissionsScreen
@@ -22,7 +23,7 @@ import com.nirva.app.ui.setup.WelcomeScreen
 import com.nirva.app.ui.theme.NirvaTheme
 import com.nirva.app.voice.Voice
 
-enum class Route { WELCOME, LANGUAGE, PERMISSIONS, KEEP_ON, READY, SETTINGS, SETTINGS_LANGUAGE }
+enum class Route { WELCOME, LANGUAGE, CONSENT, PERMISSIONS, KEEP_ON, READY, SETTINGS, SETTINGS_LANGUAGE }
 
 /** What the app needs from Android, passed in so screens stay testable. */
 class SystemActions(
@@ -30,6 +31,10 @@ class SystemActions(
     val openAccessibility: () -> Unit,
     val openBatterySettings: () -> Unit,
     val tryNow: () -> Unit,
+    val openPrivacyPolicy: () -> Unit,
+    val emailContact: () -> Unit,
+    /** Deletes this phone's data on the server and here; calls back on the main thread with success. */
+    val deleteData: (onDone: (Boolean) -> Unit) -> Unit,
 )
 
 @Composable
@@ -38,11 +43,13 @@ fun NirvaApp(prefs: Prefs, voice: Voice, micGranted: Boolean, screenOn: Boolean,
     var textSize by remember { mutableStateOf(prefs.textSize) }
     var speed by remember { mutableStateOf(prefs.speechSpeed) }
     var dotSize by remember { mutableStateOf(prefs.dotSize) }
-    var askBefore by remember { mutableStateOf(prefs.askBeforeActing) }
     var dotOn by remember { mutableStateOf(prefs.dotOn) }
+    var notice by remember { mutableStateOf<String?>(null) }
     var route by rememberSaveable {
         mutableStateOf(
             when {
+                // Nothing works until the privacy notice is agreed to (also for people who set up an older version).
+                !prefs.consented && (prefs.setupDone || prefs.setupStep != null) -> Route.CONSENT
                 prefs.setupDone -> Route.SETTINGS
                 else -> prefs.setupStep?.let { s -> Route.entries.firstOrNull { it.name == s } } ?: Route.WELCOME
             }
@@ -52,12 +59,13 @@ fun NirvaApp(prefs: Prefs, voice: Voice, micGranted: Boolean, screenOn: Boolean,
 
     fun go(r: Route) {
         route = r
-        if (!prefs.setupDone && r in setOf(Route.LANGUAGE, Route.PERMISSIONS, Route.KEEP_ON, Route.READY)) prefs.setupStep = r.name
+        if (!prefs.setupDone && r in setOf(Route.LANGUAGE, Route.CONSENT, Route.PERMISSIONS, Route.KEEP_ON, Route.READY)) prefs.setupStep = r.name
     }
     fun say(text: String, inLang: Lang = lang) = voice.say(text, inLang)
 
-    // Save the setup screens' spoken lines on the phone so "Sunaiye" plays instantly.
-    LaunchedEffect(lang, speed) {
+    // Save the setup screens' spoken lines on the phone so "Sunaiye" plays instantly (only after consent: it uses the server).
+    LaunchedEffect(lang, speed, route) {
+        if (!prefs.consented) return@LaunchedEffect
         voice.warm(listOf(Intro.LINE_HI), Lang.HINDI)
         Lang.entries.forEach { voice.warm(listOf(Intro.sample(it)), it) }
         voice.warm(listOf(copy.screenHint, copy.readyBody), lang)
@@ -65,7 +73,8 @@ fun NirvaApp(prefs: Prefs, voice: Voice, micGranted: Boolean, screenOn: Boolean,
 
     val back: Route? = when (route) {
         Route.LANGUAGE -> Route.WELCOME
-        Route.PERMISSIONS -> Route.LANGUAGE
+        Route.CONSENT -> if (prefs.setupDone) null else Route.LANGUAGE
+        Route.PERMISSIONS -> Route.CONSENT
         Route.KEEP_ON -> Route.PERMISSIONS
         Route.READY -> Route.KEEP_ON
         Route.SETTINGS_LANGUAGE -> Route.SETTINGS
@@ -83,8 +92,19 @@ fun NirvaApp(prefs: Prefs, voice: Voice, micGranted: Boolean, screenOn: Boolean,
                 selected = lang,
                 onSelect = { lang = it; prefs.lang = it },
                 onListen = { say(Intro.sample(it), it) },
-                onNext = { go(if (route == Route.LANGUAGE) Route.PERMISSIONS else Route.SETTINGS) },
+                onNext = { go(if (route == Route.LANGUAGE) Route.CONSENT else Route.SETTINGS) },
                 showSteps = route == Route.LANGUAGE,
+            )
+            Route.CONSENT -> ConsentScreen(
+                copy = copy,
+                notice = notice,
+                onPolicy = system.openPrivacyPolicy,
+                onAgree = {
+                    notice = null
+                    prefs.consentVersion = Prefs.CONSENT_VERSION
+                    go(if (prefs.setupDone) Route.SETTINGS else Route.PERMISSIONS)
+                },
+                onDecline = { notice = copy.consentDeclined },
             )
             Route.PERMISSIONS -> PermissionsScreen(
                 copy = copy,
@@ -107,14 +127,27 @@ fun NirvaApp(prefs: Prefs, voice: Voice, micGranted: Boolean, screenOn: Boolean,
             })
             Route.SETTINGS -> SettingsScreen(
                 copy = copy,
-                state = SettingsState(lang, speed, textSize, dotSize, askBefore, dotOn, screenOn),
+                state = SettingsState(lang, speed, textSize, dotSize, dotOn, screenOn),
+                notice = notice,
                 onLanguage = { go(Route.SETTINGS_LANGUAGE) },
                 onSpeed = { speed = it; prefs.speechSpeed = it; say(copy.readyBody) },
                 onTextSize = { textSize = it; prefs.textSize = it },
                 onDotSize = { dotSize = it; prefs.dotSize = it },
-                onAskBefore = { askBefore = it; prefs.askBeforeActing = it },
                 onDotOn = { dotOn = it; prefs.dotOn = it },
                 onFixScreen = system.openAccessibility,
+                onPolicy = system.openPrivacyPolicy,
+                onContact = system.emailContact,
+                onDelete = {
+                    system.deleteData { ok ->
+                        if (ok) {
+                            voice.stop()
+                            notice = copy.deleteDone
+                            route = Route.CONSENT
+                        } else {
+                            notice = copy.deleteFailed
+                        }
+                    }
+                },
             )
         }
     }

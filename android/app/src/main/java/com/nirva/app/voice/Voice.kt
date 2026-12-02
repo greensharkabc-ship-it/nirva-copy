@@ -80,6 +80,8 @@ class Voice(context: Context, private val cloud: Cloud, private val prefs: Prefs
             play(id, FileSource(file), "saved", text, lang)
             return
         }
+        // Before the privacy notice is agreed to, nothing goes to the server: the phone's own voice speaks.
+        if (!prefs.consented) { useBackup(text, lang, "no consent yet"); return }
         io.execute {
             val headers = runCatching { cloud.headers() }.getOrNull()
             main.post {
@@ -112,6 +114,7 @@ class Voice(context: Context, private val cloud: Cloud, private val prefs: Prefs
 
     /** Download fixed lines once, in the background, so they play instantly later. */
     fun warm(lines: Collection<String>, lang: Lang = prefs.lang) {
+        if (!prefs.consented) return
         val todo = lines.filter { it.isNotBlank() }.map { it to saved(it, lang) }
         io.execute {
             var fetched = 0
@@ -180,6 +183,12 @@ class Voice(context: Context, private val cloud: Cloud, private val prefs: Prefs
     private fun release() {
         player?.let { try { it.stop() } catch (_: Exception) { }; it.release() }
         player = null
+    }
+
+    /** "Delete my data": forget the saved voice lines too. */
+    fun clearSaved() {
+        stop()
+        dir.listFiles()?.forEach { it.delete() }
     }
 
     fun shutdown() {

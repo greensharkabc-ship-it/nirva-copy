@@ -56,6 +56,22 @@ data class Copy(
     val dotOffYes: String,
     val dotOffNo: String,
     val listen: String,
+    // Privacy notice and consent (shown before any permission; Google Play "prominent disclosure", DPDP Act notice).
+    val consentTitle: String,
+    val consentPoints: List<String>,
+    val consentPolicy: String,
+    val consentAgree: String,
+    val consentDecline: String,
+    val consentDeclined: String,
+    // Settings: privacy
+    val privacyPolicy: String,
+    val contact: String,
+    val deleteData: String,
+    val deleteTitle: String,
+    val deleteBody: String,
+    val deleteYes: String,
+    val deleteDone: String,
+    val deleteFailed: String,
 )
 
 /** Fixed bilingual words shown before a language is chosen. */
@@ -129,6 +145,27 @@ private val HINGLISH = Copy(
     dotOffYes = "Haan, band karein",
     dotOffNo = "Nahin, rehne dein",
     listen = "Sunaiye",
+    consentTitle = "Shuru karne se pehle: Nirva kya use karta hai",
+    consentPoints = listOf(
+        "Dot dabane par Nirva aapka sawaal record karta hai aur use text banane ke liye Sarvam AI (India) ko bhejta hai.",
+        "Woh aapki screen ka text padhta hai (number phone par hi chhupa diye jaate hain) aur sawaal ke saath Amazon Web Services (Mumbai) ko bhejta hai, taaki agla kadam bata sake.",
+        "Iske liye Android ki Accessibility suvidha lagti hai: screen padhna aur dot dikhana. Nirva aapke liye kabhi kuch dabata, likhta ya badalta nahi.",
+        "Dot na dabayein toh kuch nahi padha jaata. Password, OTP aur paise wali screen kabhi nahi bheji jaati.",
+        "Aapki baat ya screen save nahi hoti. Sirf yeh ginti 30 din rehti hai ki phone ne roz kitni baar madad li (galat istemaal rokne ke liye).",
+        "Settings mein kabhi bhi apna data mita sakte hain.",
+    ),
+    consentPolicy = "Poori privacy policy padhein",
+    consentAgree = "Main sehmat hoon, aage badhein",
+    consentDecline = "Nahin, rehne dein",
+    consentDeclined = "Iske bina Nirva madad nahi kar sakta. Jab chahein, Nirva kholkar sehmati de sakte hain.",
+    privacyPolicy = "Privacy policy",
+    contact = "Sawaal ya shikayat",
+    deleteData = "Mera data mitayein",
+    deleteTitle = "Apna data mitayein?",
+    deleteBody = "Server par aapke phone ki ginti mita di jaayegi aur Nirva band ho jaayega. Dobara use karne ke liye phir se sehmati deni hogi.",
+    deleteYes = "Haan, mita dein",
+    deleteDone = "Aapka data mita diya gaya.",
+    deleteFailed = "Abhi nahi ho paya. Internet chalu karke dobara try karein.",
 )
 
 private val HINDI = Copy(
@@ -180,6 +217,27 @@ private val HINDI = Copy(
     dotOffYes = "हाँ, बंद करें",
     dotOffNo = "नहीं, रहने दें",
     listen = "सुनाइए",
+    consentTitle = "शुरू करने से पहले: Nirva क्या इस्तेमाल करता है",
+    consentPoints = listOf(
+        "डॉट दबाने पर Nirva आपका सवाल रिकॉर्ड करता है और उसे लिखने के लिए Sarvam AI (भारत) को भेजता है।",
+        "वह आपकी स्क्रीन का लिखा पढ़ता है (नंबर फ़ोन पर ही छिपा दिए जाते हैं) और सवाल के साथ Amazon Web Services (मुंबई) को भेजता है, ताकि अगला कदम बता सके।",
+        "इसके लिए Android की Accessibility सुविधा लगती है: स्क्रीन पढ़ना और डॉट दिखाना। Nirva आपके लिए कभी कुछ दबाता, लिखता या बदलता नहीं।",
+        "डॉट न दबाएँ तो कुछ नहीं पढ़ा जाता। पासवर्ड, OTP और पैसे वाली स्क्रीन कभी नहीं भेजी जाती।",
+        "आपकी बात या स्क्रीन सेव नहीं होती। सिर्फ़ यह गिनती 30 दिन रहती है कि फ़ोन ने रोज़ कितनी बार मदद ली (गलत इस्तेमाल रोकने के लिए)।",
+        "सेटिंग में कभी भी अपना डेटा मिटा सकते हैं।",
+    ),
+    consentPolicy = "पूरी प्राइवेसी पॉलिसी पढ़ें",
+    consentAgree = "मैं सहमत हूँ, आगे बढ़ें",
+    consentDecline = "नहीं, रहने दें",
+    consentDeclined = "इसके बिना Nirva मदद नहीं कर सकता। जब चाहें, Nirva खोलकर सहमति दे सकते हैं।",
+    privacyPolicy = "प्राइवेसी पॉलिसी",
+    contact = "सवाल या शिकायत",
+    deleteData = "मेरा डेटा मिटाएँ",
+    deleteTitle = "अपना डेटा मिटाएँ?",
+    deleteBody = "सर्वर पर आपके फ़ोन की गिनती मिटा दी जाएगी और Nirva बंद हो जाएगा। दोबारा इस्तेमाल के लिए फिर से सहमति देनी होगी।",
+    deleteYes = "हाँ, मिटा दें",
+    deleteDone = "आपका डेटा मिटा दिया गया।",
+    deleteFailed = "अभी नहीं हो पाया। इंटरनेट चालू करके दोबारा कोशिश करें।",
 )
 
 private val ENGLISH = Copy(
@@ -231,6 +289,27 @@ private val ENGLISH = Copy(
     dotOffYes = "Yes, turn it off",
     dotOffNo = "No, keep it",
     listen = "Listen",
+    consentTitle = "Before you start: what Nirva uses",
+    consentPoints = listOf(
+        "When you tap the dot, Nirva records your question and sends it to Sarvam AI (India) to turn it into text.",
+        "It reads the text on your screen (numbers are blacked out on the phone) and sends it with your question to Amazon Web Services (Mumbai) to work out the next step.",
+        "This needs Android's Accessibility feature, to read the screen and show the dot. Nirva never taps, types or changes anything for you.",
+        "Nothing is read unless you tap the dot. Password, OTP and payment screens are never sent.",
+        "What you say and see is not saved. Only a count of how often your phone used Nirva each day is kept, for 30 days, to stop misuse.",
+        "You can delete your data any time in Settings.",
+    ),
+    consentPolicy = "Read the full privacy policy",
+    consentAgree = "I agree, continue",
+    consentDecline = "No thanks",
+    consentDeclined = "Nirva can't help without this. You can agree any time by opening Nirva.",
+    privacyPolicy = "Privacy policy",
+    contact = "Questions or complaints",
+    deleteData = "Delete my data",
+    deleteTitle = "Delete your data?",
+    deleteBody = "Your phone's counts are deleted from the server and Nirva switches off. To use it again, you'll be asked to agree again.",
+    deleteYes = "Yes, delete",
+    deleteDone = "Your data has been deleted.",
+    deleteFailed = "That didn't work. Check the internet and try again.",
 )
 
 fun copyFor(lang: Lang): Copy = when (lang) {

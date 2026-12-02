@@ -6,6 +6,9 @@
 //   POST /help/tts        { text, lang, pace }                                    -> audio/wav (older app builds)
 //   POST /help/plan-step  { session, transcript, lang, app, screen, history }     -> { type, target, say, task, step, total, ms }
 //   GET  /help/health                                                             -> { ok, model, region }
+//   POST /help/delete-me                                                          -> { deleted: true } (removes this phone's account)
+//
+// Stored: only per-phone daily call counts (usage_daily), kept 30 days. Nothing the user said or saw.
 //
 // The Sarvam and Bedrock keys exist only here, as Supabase secrets. Never log what the user said or what is on their screen.
 import { planStep } from "../_shared/planner.js";
@@ -88,12 +91,6 @@ async function tts(text: string, lang: string, pace: number): Promise<Bytes> {
   return wav;
 }
 
-/** Keep logging off the reply's critical path. */
-function inBackground(p: Promise<unknown>) {
-  const rt = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
-  if (rt) rt.waitUntil(p); else p.catch(() => {});
-}
-
 Deno.serve(async (req) => {
   const route = new URL(req.url).pathname.split("/").filter(Boolean).pop();
   const started = Date.now();
@@ -149,23 +146,27 @@ Deno.serve(async (req) => {
       if (await overLimit(req, "plan")) return json(429, { error: "daily limit" });
       const body = await req.json();
       const r = await planStep(body, planCfg);
-      console.log(`plan ${body.app} ${body.screen?.length ?? 0} elements -> ${r.type} ${r.ms} ms`);
-      if (typeof body.session === "string" && UUID.test(body.session)) {
-        const el = (body.screen ?? []).find((e: { i: number }) => e.i === r.target);
-        inBackground(db(req, "help_steps", {
-          session_id: body.session,
-          app_package: body.app ?? null,
-          lang: body.lang ?? null,
-          transcript: typeof body.transcript === "string" ? body.transcript.slice(0, 600) : null,
-          step_type: r.type,
-          step_no: r.step ?? null,
-          total: r.total ?? null,
-          say: r.say ?? null,
-          target_label: el ? (el.text ?? el.desc ?? el.cls) : null,
-          ms: r.ms,
-        }, "return=minimal").catch((e) => console.error(`log step: ${e.message}`)));
-      }
+      // Privacy promise: nothing the user said or saw is stored or logged, only the step type and timing.
+      console.log(`plan ${body.screen?.length ?? 0} elements -> ${r.type} ${r.ms} ms`);
       return json(200, r);
+    }
+
+    if (route === "delete-me") {
+      // "Delete my data": removes this phone's anonymous account; its daily counts go with it (on delete cascade).
+      const who = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        headers: { Authorization: req.headers.get("Authorization") ?? "", apikey: req.headers.get("apikey") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "" },
+      });
+      if (!who.ok) return json(401, { error: "not signed in" });
+      const { id } = await who.json();
+      if (typeof id !== "string" || !UUID.test(id)) return json(400, { error: "bad request" });
+      const admin = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+      const del = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${admin}`, apikey: admin },
+      });
+      if (!del.ok && del.status !== 404) throw new Error(`delete user ${del.status}`);
+      console.log("delete-me done");
+      return json(200, { deleted: true });
     }
 
     return json(404, { error: "not found" });

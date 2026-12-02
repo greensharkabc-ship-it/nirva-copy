@@ -8,14 +8,14 @@ plugins {
 
 android {
     namespace = "com.nirva.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.nirva.app"
         minSdk = 28
-        targetSdk = 35
-        versionCode = 4
-        versionName = "0.4.0-supabase"
+        targetSdk = 36 // Google Play requires a recent target for new apps and updates
+        versionCode = 5
+        versionName = "1.0.0"
     }
 
     // Two Supabase projects (Mumbai). Publishable keys are public by design: row-level security protects the data.

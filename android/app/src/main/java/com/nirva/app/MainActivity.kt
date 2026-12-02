@@ -36,7 +36,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         prefs = Prefs(this)
-        voice = Voice(this, Cloud(this), prefs)
+        val cloud = Cloud(this)
+        voice = Voice(this, cloud, prefs)
         refresh()
         val brand = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
         val system = SystemActions(
@@ -45,6 +46,20 @@ class MainActivity : ComponentActivity() {
             openAccessibility = { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
             openBatterySettings = { openBatterySettings() },
             tryNow = { openWhatsAppOrHome() },
+            openPrivacyPolicy = { open(Intent(Intent.ACTION_VIEW, Uri.parse(Prefs.PRIVACY_URL))) },
+            emailContact = {
+                open(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Prefs.CONTACT_EMAIL}")).putExtra(Intent.EXTRA_SUBJECT, "Nirva"))
+            },
+            deleteData = { done ->
+                Thread {
+                    val ok = runCatching { cloud.deleteMe() }.isSuccess
+                    if (ok) {
+                        prefs.consentVersion = 0 // the dot goes away and nothing is sent until the user agrees again
+                        voice.clearSaved()
+                    }
+                    runOnUiThread { done(ok) }
+                }.start()
+            },
         )
         setContent {
             NirvaApp(prefs, voice, micGranted, screenOn, brand, system)
@@ -85,6 +100,10 @@ class MainActivity : ComponentActivity() {
                 // not on this phone; try the next page
             }
         }
+    }
+
+    private fun open(intent: Intent) {
+        try { startActivity(intent) } catch (_: Exception) { } // no browser / mail app: nothing to open
     }
 
     private fun openWhatsAppOrHome() {
