@@ -1,6 +1,6 @@
 # Nirva
 
-Nirva is a voice-first Android helper for older adults. The project contains a native Android proof of concept and a browser-based, 17-screen design prototype built around the approved Parchi design system.
+Nirva is a voice-first Android helper for older adults. The project contains a native Android proof of concept and a browser-based, 17-screen design prototype built around the approved Parchi design system
 
 ## Run the browser experience
 
